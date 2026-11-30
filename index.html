@@ -262,7 +262,7 @@ function drawDragonFlight(u,p,h,now,motion){
     const phase=now/240+u.id;
     const lift=dragonHover(u,now)*z;
     const direction=u.target?project(u.target.x,u.target.y).x-p.x:0;
-    const lean=Math.sign(direction)*.08;
+    const lean=Math.abs(Math.sign(direction))*.08;
     ellipse(p.x,p.y,20*z,7*z,'#18102154',selected.has(u.id)?'#c8ff79':null);
     ctx.save();
     for(let i=0;i<5;i++){
@@ -290,7 +290,8 @@ function drawDragonFlight(u,p,h,now,motion){
     ctx.restore();
     ctx.save();
     ctx.translate(p.x+motion.x,p.y-lift+motion.y);
-    ctx.rotate(lean+Math.sin(phase)*.035+motion.angle);
+    ctx.rotate(lean*unitFacing(u)+Math.sin(phase)*.035+motion.angle);
+    ctx.scale(unitFacing(u),1);
     if(u.lineage?.tint)ctx.filter='hue-rotate('+u.lineage.tint+'deg)';
     img(u.type,{x:0,y:0},h);
     ctx.restore();
@@ -313,19 +314,20 @@ function animateUnitAction(unit,target){
 }
 function unitMotion(unit,p,now){
     const action=unitActions.get(unit);
-    const progress=action?(now-action.at)/440:1;
-    if(progress>=1)return {x:0,y:0,angle:0};
     const [style,color]=attackStyles[unit.type]||['thrust','#ffe0ab'];
+    const progress=action?(now-action.at)/(style==='breath'?620:440):1;
+    if(progress>=1)return {x:0,y:0,angle:0};
     const target=project(action.x,action.y);
     const dx=target.x-p.x,dy=target.y-p.y;
     const len=Math.hypot(dx,dy)||1;
-    const reach={slash:10,thrust:13,arrow:3,spell:3,heal:2,siege:-7,breath:9}[style]*zoom;
+    const reach={slash:10,thrust:13,arrow:3,spell:3,heal:2,siege:-7,breath:-6}[style]*zoom;
     const pulse=Math.sin(Math.PI*progress);
     return {x:dx/len*reach*pulse,y:dy/len*reach*pulse,
         angle:Math.sign(dx)*pulse*(style==='slash'?.16:.06),progress,target,style,color};
 }
-function drawActionEffect(m,p,h){
+function drawActionEffect(m,p,h,u){
     if(!m.style)return;
+    if(m.style==='breath'){drawBreath(m,p,h,u);return}
     const z=zoom,t=m.progress;
     const x=p.x,y=p.y-h*.43;
     const dx=m.target.x-p.x,dy=m.target.y-p.y;
@@ -381,11 +383,12 @@ if(DRAGON_GLOW[kind]){
     ctx.rotate(motion.angle+(walking?.028:.012)*Math.sin(phase));
     ctx.scale(unitFacing(u),1+(walking?.015:.024)*Math.sin(phase));
     if(u.flash>.38)ctx.filter='brightness(1.9) saturate(.6)';
+    else if(u.frostSlow>0)ctx.filter='saturate(.3) brightness(1.2) sepia(.25) hue-rotate(165deg)';
     const art=u.lineage?.dragonborn?'dragonborn-'+u.lineage.element:kind;
     if(!img(art,{x:0,y:0},h)&&art!==kind)img(kind,{x:0,y:0},h);
     ctx.restore();
 }
-drawActionEffect(motion,p,h);
+drawStatus(u,p,h);drawActionEffect(motion,p,h,u);
 if(['warlord','siege','raiderArcher'].includes(kind)){ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle=kind==='warlord'?'#ffd16b':'#ffd9b4';ctx.fillText({warlord:'ASH WARLORD',siege:'SIEGE',raiderArcher:'ARCHER'}[kind],p.x,p.y-h-13);}if(enemy||selected.has(u.id)||u.hp<u.max)drawHealthBar(u,p,h,enemy);ctx.save();ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#2a1a12';if(u.healed>0){const t=1-u.healed/.4;ctx.globalAlpha=1-t*.8;ctx.fillStyle='#b4ffd1';ctx.font=`bold ${14*z}px sans-serif`;ctx.strokeText('+',p.x,p.y-h-(14+12*t)*z);ctx.fillText('+',p.x,p.y-h-(14+12*t)*z)}if(u.flash>0){const t=1-u.flash/.6,pop=t<.15?1+(.15-t)*3:1;ctx.globalAlpha=Math.min(1,u.flash/.25);ctx.fillStyle=u.enemy?'#ffe8a2':'#ff9a7a';ctx.font=`bold ${13*z*pop}px sans-serif`;const ty=p.y-h-(12+22*t)*z;ctx.strokeText('−'+Math.round(u.damage),p.x,ty);ctx.fillText('−'+Math.round(u.damage),p.x,ty)}ctx.restore()}
 function outlinePlot(b,fill,stroke){let q=bounds(b);poly([project(q.x-.5,q.y-.5),project(q.x+q.n-.5,q.y-.5),project(q.x+q.n-.5,q.y+q.n-.5),project(q.x-.5,q.y+q.n-.5)],fill,stroke)}
 function buildingVisual(b){
@@ -652,6 +655,8 @@ function drawSpellFx(){
         }else if(fx.type==='spark'){
             const t=(now-fx.at)/420;if(t>=1){spellFx.splice(i,1);ctx.restore();continue}
             ctx.globalAlpha=1-t;ellipse(p.x,p.y-20*z,(8+18*t)*z,(8+18*t)*z,'#f2dcff66','#e3b1ff');
+        }else if(fx.type==='breathHit'){
+            if(!drawBreathHit(fx,p,now)){spellFx.splice(i,1);ctx.restore();continue}
         }else if(fx.type==='loot'){
             const t=(now-fx.at)/1800;if(t>=1){spellFx.splice(i,1);ctx.restore();continue}
             ctx.globalAlpha=t<.8?1:(1-t)*5;ctx.font=`bold ${15*z}px Georgia`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#3a2208';ctx.fillStyle='#ffe08a';
@@ -839,6 +844,102 @@ function renderMerchant(){
         const i=+b.dataset.offer,o=MERCHANT_OFFERS[m.offers[i]],sold=m.sold.includes(i);
         b.classList.toggle('sold',sold);b.disabled=sold||!Object.entries(o.give).every(([k,v])=>S.res[k]>=v);
         if(sold)b.textContent='✓ Sold · '+offerText(o);
+    }
+}
+
+// ---- Dragon breath ----
+const BREATH={
+    ember:{core:'#fff3b0',mid:'#ff9a3c',edge:'#c8361a',name:'Fire breath'},
+    frost:{core:'#ffffff',mid:'#a5efff',edge:'#4fa9d6',name:'Frost breath'},
+    storm:{core:'#ffffff',mid:'#e3b1ff',edge:'#8a4fe0',name:'Storm breath'}
+};
+function breathSplash(u,target,damage){
+    const el=u.type,splash=combatEnemies().filter(e=>e!==target&&e.hp>0&&dist(e,target)<=1.4).slice(0,4);
+    for(const e of splash){
+        hit(u,e,Math.round(damage*.4));
+        if(el==='ember')e.emberBurn={left:3,rate:Math.max(e.emberBurn?.rate||0,damage*.1)};
+        if(el==='frost')e.frostSlow=Math.max(e.frostSlow||0,3);
+    }
+    spellFx.push({type:'breathHit',x:target.x,y:target.y,el,at:performance.now()+200});
+}
+function drawBreath(m,p,h,u){
+    const z=zoom,t=m.progress,el=BREATH[u?.type]?u.type:'ember',c=BREATH[el];
+    const face=Math.sign(faceNow.get(u)??1)||1;
+    const mx=p.x+m.x+face*.6*h,my=p.y+m.y-.26*h;
+    const tx=m.target.x,ty=m.target.y-10*z;
+    const reach=Math.min(1,t*2.2),fade=t<.7?1:(1-t)/.3;
+    ctx.save();
+    if(el==='storm'){
+        ctx.globalCompositeOperation='lighter';
+        // jagged bolt that re-forks every frame
+        const seg=9,pts=[];
+        for(let i=0;i<=seg;i++){
+            const s=i/seg*reach,j=i&&i<seg?(Math.random()-.5)*26*z:0;
+            pts.push({x:mx+(tx-mx)*s+j*.5,y:my+(ty-my)*s+j});
+        }
+        for(const [w,col,a] of [[10,c.edge,.35],[5,c.mid,.7],[2,c.core,1]]){
+            ctx.globalAlpha=a*fade;ctx.strokeStyle=col;ctx.lineWidth=w*z;ctx.lineJoin='round';
+            ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();
+        }
+    }else{
+        // stream of fire blobs / ice shards flowing from the mouth to the target
+        const n=22;
+        for(let k=0;k<n;k++){
+            const s=reach-k/n*.9;if(s<0||s>1)continue;
+            const wob=Math.sin(k*1.9+performance.now()/60)*(4+s*9)*z;
+            const x=mx+(tx-mx)*s,y=my+(ty-my)*s+wob*.6,r=(5+s*15)*z;
+            const col=s<.2?c.core:s<.6?c.mid:c.edge;
+            ctx.globalAlpha=fade*(.95-s*.3);
+            if(el==='frost'){
+                poly([{x,y:y-r},{x:x+r*.55,y},{x,y:y+r*.7},{x:x-r*.55,y}],col);
+            }else{
+                const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(.55,col+'cc');g.addColorStop(1,c.edge+'00');
+                ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+            }
+        }
+        if(el==='frost'){ctx.globalAlpha=.5*fade;ctx.strokeStyle=c.core;ctx.lineWidth=2*z;ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+(tx-mx)*reach,my+(ty-my)*reach);ctx.stroke()}
+    }
+    // glow at the mouth
+    ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8*fade;
+    const g=ctx.createRadialGradient(mx,my,0,mx,my,14*z);g.addColorStop(0,c.core);g.addColorStop(1,c.mid+'00');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(mx,my,14*z,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+}
+function drawBreathHit(fx,p,now){
+    const t=(now-fx.at)/650,z=zoom,c=BREATH[fx.el]||BREATH.ember;
+    if(t>=1)return false;
+    const e=1-Math.pow(1-t,3),r=worldRadius(1.4);
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=(1-t)*.8;ctx.lineWidth=3*z;ellipse(p.x,p.y,r.rx*e,r.ry*e,c.mid+'22',c.mid);
+    ctx.globalAlpha=(1-t)*.9;
+    const g=ctx.createRadialGradient(p.x,p.y-12*z,0,p.x,p.y-12*z,(16+20*e)*z);g.addColorStop(0,c.core);g.addColorStop(.4,c.mid);g.addColorStop(1,c.edge+'00');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y-12*z,(16+20*e)*z,0,Math.PI*2);ctx.fill();
+    for(let k=0;k<10;k++){
+        const a=k*.628+fx.x,d=e*r.rx*.9,x=p.x+Math.cos(a)*d,y=p.y-12*z+Math.sin(a)*d*.5-e*16*z*(k%3);
+        ctx.globalAlpha=(1-t);
+        if(fx.el==='frost')poly([{x,y:y-5*z},{x:x+2.5*z,y},{x,y:y+3*z},{x:x-2.5*z,y}],c.core);
+        else ellipse(x,y,(2.6-t*1.5)*z,(2.6-t*1.5)*z,fx.el==='storm'?c.core:c.mid);
+    }
+    return true;
+}
+function drawStatus(u,p,h){
+    const now=performance.now(),z=zoom;
+    if(u.emberBurn?.left>0&&u.hp>0){
+        ctx.save();ctx.globalCompositeOperation='lighter';
+        for(let i=0;i<5;i++){
+            const t=(now/520+i/5+u.id*.11)%1,x=p.x+Math.sin(i*1.7+now/180)*9*z,y=p.y-h*.15-t*h*.6,r=(6*(1-t)+1.5)*z;
+            const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#fff0a0');g.addColorStop(.5,'#ff8a2a');g.addColorStop(1,'#c0301000');
+            ctx.globalAlpha=.85*(1-t*.6);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+        }
+        ctx.restore();
+    }
+    if(u.frostSlow>0&&u.hp>0){
+        ctx.save();ctx.globalAlpha=Math.min(1,u.frostSlow)*.85;
+        for(let i=0;i<5;i++){
+            const a=i*1.257+u.id,x=p.x+Math.cos(a)*12*z,y=p.y+Math.sin(a)*5*z-4*z,s=(4+i%2*3)*z;
+            poly([{x,y:y-s*1.8},{x:x+s*.5,y},{x,y:y+s*.3},{x:x-s*.5,y}],'#d9f6ff','#3f9fd0');
+        }
+        ctx.restore();
     }
 }
 function formationSlot(p,i,n){
@@ -1156,6 +1257,7 @@ function strike(u,target,damage,delay=.85){
     hit(u,target,damage);
     elementalHit(u,target,damage);
     if(u.lineage?.dragonborn&&S.enemies.includes(target))u.lineage.participatedWave=S.wave;
+    if(!u.enemy&&attackStyles[u.type]?.[0]==='breath')breathSplash(u,target,damage);
     awakenedHit(u,target,damage);
     u.cd=delay;
     if(DEFENSE_HP[target.type]&&target.hp<=0){
@@ -1555,6 +1657,7 @@ function awakenedHit(u,target,damage){
         for(const enemy of nearby.slice(0,u.lineage.element==='storm'?4:3))hit(u,enemy,Math.round(damage*.55));
     }
     u.awakenCooldown=8;
+    spellFx.push({type:'relic',x:target.x,y:target.y,color:DRAGON_GLOW[u.lineage.element]||'#ffd36b',at:performance.now()});
     say(u.lineage.name+' · Awakening strike');
 }
 function warlordPhase(u,dt){
