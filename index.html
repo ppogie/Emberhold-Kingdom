@@ -2,7 +2,7 @@
 
 select{background:#272e22;color:#f4d58a;border:1px solid #a68a4e;border-radius:5px;padding:8px;max-width:180px}nav{max-width:65%}button:disabled{opacity:.45;cursor:not-allowed}
 
-header,footer{background:linear-gradient(120deg,#412427,#22191b);border-color:#bd9452}#status[data-danger=true]{color:#ff9476}#status{font:600 13px system-ui;color:#edc57c;max-width:240px}nav{max-width:72%}button{background:linear-gradient(#f1cf85,#c4974b)}#resources span{background:#241b1b}footer{min-height:110px}#recruitPanel{position:absolute;right:12px;bottom:12px;width:min(390px,calc(100% - 24px));max-height:calc(100% - 68px);overflow:auto;background:linear-gradient(145deg,#39272a,#211c1b);border:1px solid #bd9452;border-radius:9px;padding:12px;box-shadow:0 8px 30px #0008;z-index:4}#recruitPanel[hidden]{display:none}.rhead{display:flex;align-items:center;gap:10px}.rhead img{width:64px;height:64px;object-fit:contain}.rhead strong{font: bold 21px Georgia;color:#f0cc87}.rhead button{margin-left:auto;padding:5px 9px}.rsub{font-size:12px;color:#c6b69d;margin:8px 0}.runit{display:flex;align-items:center;gap:8px;border-top:1px solid #69513b;padding:6px 0}.runit img{width:42px;height:48px;object-fit:contain}.runit div{flex:1}.runit small{display:block;letter-spacing:0;font-size:11px}.runit button{padding:6px 9px}.rq{border-top:1px solid #69513b;padding:7px 0;font-size:12px}.rq progress{width:100%;height:9px;accent-color:#e2b65e}#recruitPanel h3{font-size:12px;letter-spacing:1px;color:#e3bc76;margin:12px 0 5px}#train,#unitType,#recruit{display:none} </style><body><header><div><small>EMBERHOLD KINGDOM</small><strong>RTS Edition · 5.0 Siege of Emberhold</strong></div><div id="resources"></div><small><span id="status"></span></small></header><main><canvas id="map" tabindex="0" aria-label="Kingdom map"></canvas><div id="hint">Select a unit, then click the ground to move.</div><div id="camera"><button id="minus">−</button><button id="plus">+</button><button id="home">Center</button><button id="fullBtn" hidden aria-label="Fullscreen">⛶</button></div><aside id="breedPanel" hidden aria-label="Breeding" style="position:absolute;z-index:5;top:12px;left:12px;max-width:calc(100% - 24px);padding:12px;background:#39272a;border:1px solid #bd9452;border-radius:8px">
+header,footer{background:linear-gradient(120deg,#412427,#22191b);border-color:#bd9452}#status[data-danger=true]{color:#ff9476}#status{font:600 13px system-ui;color:#edc57c;max-width:240px}nav{max-width:72%}button{background:linear-gradient(#f1cf85,#c4974b)}#resources span{background:#241b1b}footer{min-height:110px}#recruitPanel{position:absolute;right:12px;bottom:12px;width:min(390px,calc(100% - 24px));max-height:calc(100% - 68px);overflow:auto;background:linear-gradient(145deg,#39272a,#211c1b);border:1px solid #bd9452;border-radius:9px;padding:12px;box-shadow:0 8px 30px #0008;z-index:4}#recruitPanel[hidden]{display:none}.rhead{display:flex;align-items:center;gap:10px}.rhead img{width:64px;height:64px;object-fit:contain}.rhead strong{font: bold 21px Georgia;color:#f0cc87}.rhead button{margin-left:auto;padding:5px 9px}.rsub{font-size:12px;color:#c6b69d;margin:8px 0}.runit{display:flex;align-items:center;gap:8px;border-top:1px solid #69513b;padding:6px 0}.runit img{width:42px;height:48px;object-fit:contain}.runit div{flex:1}.runit small{display:block;letter-spacing:0;font-size:11px}.runit button{padding:6px 9px}.rq{border-top:1px solid #69513b;padding:7px 0;font-size:12px}.rq progress{width:100%;height:9px;accent-color:#e2b65e}#recruitPanel h3{font-size:12px;letter-spacing:1px;color:#e3bc76;margin:12px 0 5px}#train,#unitType,#recruit{display:none}#dvig{position:absolute;inset:0;pointer-events:none;display:none;background:radial-gradient(ellipse 75% 75% at 50% 50%,#0000 46%,#000000cc 100%)}#dvig.on{display:block} </style><body><header><div><small>EMBERHOLD KINGDOM</small><strong>RTS Edition · 5.0 Siege of Emberhold</strong></div><div id="resources"></div><small><span id="status"></span></small></header><main><canvas id="map" tabindex="0" aria-label="Kingdom map"></canvas><div id="dvig"></div><div id="hint">Select a unit, then click the ground to move.</div><div id="camera"><button id="minus">−</button><button id="plus">+</button><button id="home">Center</button><button id="fullBtn" hidden aria-label="Fullscreen">⛶</button></div><aside id="breedPanel" hidden aria-label="Breeding" style="position:absolute;z-index:5;top:12px;left:12px;max-width:calc(100% - 24px);padding:12px;background:#39272a;border:1px solid #bd9452;border-radius:8px">
 <strong>Breeding</strong>
 <div><label for="breedFirst">Character 1</label> <select id="breedFirst"></select></div>
 <div><label for="breedSecond">Character 2</label> <select id="breedSecond"></select></div>
@@ -1745,28 +1745,49 @@ function dungeonClick(x,y,p,shift){
 function drawDungeon(){
     const d=S.dungeon,L=LAIR[d.key],z=zoom,now=performance.now();
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#0b0a0d';ctx.fillRect(0,0,W,H);
-    for(let x=ARENA.x0;x<=ARENA.x1;x++)for(let y=ARENA.y0;y<=ARENA.y1;y++){
-        const r=rand(x*3+1,y*7+2),pts=[project(x-.5,y-.5),project(x+.5,y-.5),project(x+.5,y+.5),project(x-.5,y+.5)];
-        poly(pts,L.floor[Math.floor(r*3)],'#00000055');
-        if(r>.78){const c=project(x,y);ctx.strokeStyle='#00000066';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c.x-8*z,c.y-2*z);ctx.lineTo(c.x+2*z,c.y+1*z);ctx.lineTo(c.x+9*z,c.y-3*z);ctx.stroke()}
-    }
-    // back walls with torches
-    const wall=(a,b,face)=>{const p1=project(a.x,a.y),p2=project(b.x,b.y),hh=46*z;poly([p1,p2,{x:p2.x,y:p2.y-hh},{x:p1.x,y:p1.y-hh}],face,'#000000aa');poly([{x:p1.x,y:p1.y-hh},{x:p2.x,y:p2.y-hh},{x:p2.x,y:p2.y-hh-6*z},{x:p1.x,y:p1.y-hh-6*z}],'#77706a','#00000088')};
-    for(let y=ARENA.y0;y<=ARENA.y1;y++)wall({x:ARENA.x0-.5,y:y-.5},{x:ARENA.x0-.5,y:y+.5},y%2?'#3a3631':'#34302c');
-    for(let x=ARENA.x0;x<=ARENA.x1;x++)wall({x:x-.5,y:ARENA.y0-.5},{x:x+.5,y:ARENA.y0-.5},x%2?'#423d37':'#3b3732');
+    drawDungeonStatic(d,L,z);
     const torches=[[ARENA.x0-.5,13],[ARENA.x0-.5,19],[13,ARENA.y0-.5],[19,ARENA.y0-.5]];
     for(const [tx,ty] of torches){const p=project(tx,ty),fl=.75+.25*Math.sin(now/90+tx*ty);const y0=p.y-30*z;
         const g=ctx.createRadialGradient(p.x,y0,0,p.x,y0,90*z*fl);g.addColorStop(0,L.glow+'66');g.addColorStop(1,L.glow+'00');ctx.fillStyle=g;ctx.fillRect(p.x-100*z,y0-100*z,200*z,200*z);
         ctx.fillStyle='#3a2416';ctx.fillRect(p.x-2*z,y0,4*z,12*z);ellipse(p.x,y0-3*z,4*z*fl,7*z*fl,L.glow,'#fff3c4')}
-    // boss lair glow
-    const bp=project(12.6,12.6),g=ctx.createRadialGradient(bp.x,bp.y,0,bp.x,bp.y,160*z);g.addColorStop(0,L.glow+'40');g.addColorStop(1,L.glow+'00');ctx.fillStyle=g;ctx.fillRect(bp.x-170*z,bp.y-170*z,340*z,340*z);
     drawMarkers();
     const all=S.units.concat(S.enemies).filter(u=>u.hp>0).sort((a,b)=>(a.x+a.y)-(b.x+b.y));
     for(const u of all)drawUnit(u,project(u.x,u.y));
     drawLightningLinks();drawSpellFx();
     if(box){ctx.strokeStyle='#c8ff79';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.strokeRect(box.x,box.y,box.w,box.h);ctx.setLineDash([])}
-    const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'#00000000');v.addColorStop(1,'#000000cc');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+    drawVignette();
 }
+
+// Static dungeon layer (floor, walls, lair glow) cached per lair+zoom; vignette cached per screen size.
+let dungeonCache=null,vignetteCache=null;
+function drawDungeonStatic(d,L,z){
+    const key=d.key+'|'+z.toFixed(3)+'|'+dpr;
+    const P=(x,y)=>({x:(x-y)*32*z,y:(x+y)*16*z});
+    if(!dungeonCache||dungeonCache.key!==key){
+        const A=ARENA,cs=[P(A.x0-.5,A.y0-.5),P(A.x1+.5,A.y0-.5),P(A.x1+.5,A.y1+.5),P(A.x0-.5,A.y1+.5)],gp=P(12.6,12.6);
+        const minX=Math.min(...cs.map(c=>c.x),gp.x-170*z)-4,maxX=Math.max(...cs.map(c=>c.x),gp.x+170*z)+4;
+        const minY=Math.min(...cs.map(c=>c.y),gp.y-170*z)-60*z,maxY=Math.max(...cs.map(c=>c.y),gp.y+170*z)+4;
+        const c=document.createElement('canvas');c.width=Math.ceil((maxX-minX)*dpr);c.height=Math.ceil((maxY-minY)*dpr);
+        const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,-minX*dpr,-minY*dpr);
+        const pl=(pts,fill,stroke)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.stroke()}};
+        for(let x=A.x0;x<=A.x1;x++)for(let y=A.y0;y<=A.y1;y++){
+            const r=rand(x*3+1,y*7+2);pl([P(x-.5,y-.5),P(x+.5,y-.5),P(x+.5,y+.5),P(x-.5,y+.5)],L.floor[Math.floor(r*3)],'#00000055');
+            if(r>.78){const q=P(x,y);g.strokeStyle='#00000066';g.lineWidth=1;g.beginPath();g.moveTo(q.x-8*z,q.y-2*z);g.lineTo(q.x+2*z,q.y+1*z);g.lineTo(q.x+9*z,q.y-3*z);g.stroke()}
+        }
+        const wall=(a,b,face)=>{const p1=P(a.x,a.y),p2=P(b.x,b.y),hh=46*z;pl([p1,p2,{x:p2.x,y:p2.y-hh},{x:p1.x,y:p1.y-hh}],face,'#000000aa');pl([{x:p1.x,y:p1.y-hh},{x:p2.x,y:p2.y-hh},{x:p2.x,y:p2.y-hh-6*z},{x:p1.x,y:p1.y-hh-6*z}],'#77706a','#00000088')};
+        for(let y=A.y0;y<=A.y1;y++)wall({x:A.x0-.5,y:y-.5},{x:A.x0-.5,y:y+.5},y%2?'#3a3631':'#34302c');
+        for(let x=A.x0;x<=A.x1;x++)wall({x:x-.5,y:A.y0-.5},{x:x+.5,y:A.y0-.5},x%2?'#423d37':'#3b3732');
+        const gr=g.createRadialGradient(gp.x,gp.y,0,gp.x,gp.y,160*z);gr.addColorStop(0,L.glow+'40');gr.addColorStop(1,L.glow+'00');g.fillStyle=gr;g.fillRect(gp.x-170*z,gp.y-170*z,340*z,340*z);
+        dungeonCache={key,c,minX,minY,w:maxX-minX,h:maxY-minY};
+    }
+    const o=project(0,0),dc=dungeonCache;
+    ctx.drawImage(dc.c,o.x+dc.minX,o.y+dc.minY,dc.w,dc.h);
+}
+// Vignette is a CSS overlay so the GPU composites it instead of blending a full-screen canvas layer each frame.
+let vignetteOn=false;
+function setVignette(on){if(vignetteOn===on)return;vignetteOn=on;const el=$('dvig');if(el)el.classList.toggle('on',on)}
+function drawVignette(){setVignette(true)}
+{const d=draw;draw=function(){setVignette(false);return d.apply(this,arguments)}}
 function renderDungeonHud(force){
     const el=$('dungeonHud'),d=S.dungeon;
     if(!d){el.hidden=true;el._k='';return}
