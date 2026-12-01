@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emberhold Kingdom — RTS</title><style>*{box-sizing:border-box}body{margin:0;background:#161c16;color:#f3e4bd;font:15px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header,footer{display:flex;align-items:center;gap:16px;padding:12px 18px;background:linear-gradient(120deg,#292e23,#191d17);border-bottom:1px solid #89703e}header{justify-content:space-between}header strong{display:block;font: bold 23px Georgia}small{letter-spacing:3px;color:#cfaa5c}a{color:#e1c078}#resources{display:flex;gap:12px;flex-wrap:wrap}#resources span{padding:6px 10px;border:1px solid #655638;border-radius:6px}main{position:relative;flex:1;min-height:0}#map{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}#hint,#camera{position:absolute;top:12px;background:#19251de8;border:1px solid #a58a52;border-radius:6px;padding:8px}#hint{left:12px;max-width:65%}#camera{right:12px;display:flex;gap:5px}button{background:#d8b365;color:#272011;border:1px solid #a68a4e;padding:9px 12px;border-radius:5px;font-weight:650;cursor:pointer}button:hover{background:#f4d58a}footer{border-top:1px solid #89703e;border-bottom:0;min-height:108px}footer section{flex:1;min-width:150px}footer p{margin:5px 0;color:#b8b7a5;font-size:13px}nav{display:flex;flex-wrap:wrap;gap:6px;max-width:50%}#mini{border:1px solid #9f8450;cursor:pointer}@media(max-width:700px){header,footer{padding:7px;gap:7px;flex-wrap:wrap}header strong{font-size:17px}#resources{gap:4px;font-size:12px}#resources span{padding:3px}footer nav{max-width:100%}footer button{padding:6px;font-size:12px}#mini{width:95px;height:auto}#hint{font-size:11px}#camera button{padding:5px}}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#412427"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emberhold"><title>Emberhold Kingdom — RTS</title><style>*{box-sizing:border-box}body{margin:0;background:#161c16;color:#f3e4bd;font:15px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header,footer{display:flex;align-items:center;gap:16px;padding:12px 18px;background:linear-gradient(120deg,#292e23,#191d17);border-bottom:1px solid #89703e}header{justify-content:space-between}header strong{display:block;font: bold 23px Georgia}small{letter-spacing:3px;color:#cfaa5c}a{color:#e1c078}#resources{display:flex;gap:12px;flex-wrap:wrap}#resources span{padding:6px 10px;border:1px solid #655638;border-radius:6px}main{position:relative;flex:1;min-height:0}#map{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}#hint,#camera{position:absolute;top:12px;background:#19251de8;border:1px solid #a58a52;border-radius:6px;padding:8px}#hint{left:12px;max-width:65%}#camera{right:12px;display:flex;gap:5px}button{background:#d8b365;color:#272011;border:1px solid #a68a4e;padding:9px 12px;border-radius:5px;font-weight:650;cursor:pointer}button:hover{background:#f4d58a}footer{border-top:1px solid #89703e;border-bottom:0;min-height:108px}footer section{flex:1;min-width:150px}footer p{margin:5px 0;color:#b8b7a5;font-size:13px}nav{display:flex;flex-wrap:wrap;gap:6px;max-width:50%}#mini{border:1px solid #9f8450;cursor:pointer}@media(max-width:700px){header,footer{padding:7px;gap:7px;flex-wrap:wrap}header strong{font-size:17px}#resources{gap:4px;font-size:12px}#resources span{padding:3px}footer nav{max-width:100%}footer button{padding:6px;font-size:12px}#mini{width:95px;height:auto}#hint{font-size:11px}#camera button{padding:5px}}
 
 select{background:#272e22;color:#f4d58a;border:1px solid #a68a4e;border-radius:5px;padding:8px;max-width:180px}nav{max-width:65%}button:disabled{opacity:.45;cursor:not-allowed}
 
-header,footer{background:linear-gradient(120deg,#412427,#22191b);border-color:#bd9452}#status[data-danger=true]{color:#ff9476}#status{font:600 13px system-ui;color:#edc57c;max-width:240px}nav{max-width:72%}button{background:linear-gradient(#f1cf85,#c4974b)}#resources span{background:#241b1b}footer{min-height:110px}#recruitPanel{position:absolute;right:12px;bottom:12px;width:min(390px,calc(100% - 24px));max-height:calc(100% - 68px);overflow:auto;background:linear-gradient(145deg,#39272a,#211c1b);border:1px solid #bd9452;border-radius:9px;padding:12px;box-shadow:0 8px 30px #0008;z-index:4}#recruitPanel[hidden]{display:none}.rhead{display:flex;align-items:center;gap:10px}.rhead img{width:64px;height:64px;object-fit:contain}.rhead strong{font: bold 21px Georgia;color:#f0cc87}.rhead button{margin-left:auto;padding:5px 9px}.rsub{font-size:12px;color:#c6b69d;margin:8px 0}.runit{display:flex;align-items:center;gap:8px;border-top:1px solid #69513b;padding:6px 0}.runit img{width:42px;height:48px;object-fit:contain}.runit div{flex:1}.runit small{display:block;letter-spacing:0;font-size:11px}.runit button{padding:6px 9px}.rq{border-top:1px solid #69513b;padding:7px 0;font-size:12px}.rq progress{width:100%;height:9px;accent-color:#e2b65e}#recruitPanel h3{font-size:12px;letter-spacing:1px;color:#e3bc76;margin:12px 0 5px}#train,#unitType,#recruit{display:none} </style><body><header><div><small>EMBERHOLD KINGDOM</small><strong>RTS Edition · 5.0 Siege of Emberhold</strong></div><div id="resources"></div><small><span id="status"></span></small></header><main><canvas id="map" tabindex="0" aria-label="Kingdom map"></canvas><div id="hint">Select a unit, then click the ground to move.</div><div id="camera"><button id="minus">−</button><button id="plus">+</button><button id="home">Center</button></div><aside id="breedPanel" hidden aria-label="Breeding" style="position:absolute;z-index:5;top:12px;left:12px;max-width:calc(100% - 24px);padding:12px;background:#39272a;border:1px solid #bd9452;border-radius:8px">
+header,footer{background:linear-gradient(120deg,#412427,#22191b);border-color:#bd9452}#status[data-danger=true]{color:#ff9476}#status{font:600 13px system-ui;color:#edc57c;max-width:240px}nav{max-width:72%}button{background:linear-gradient(#f1cf85,#c4974b)}#resources span{background:#241b1b}footer{min-height:110px}#recruitPanel{position:absolute;right:12px;bottom:12px;width:min(390px,calc(100% - 24px));max-height:calc(100% - 68px);overflow:auto;background:linear-gradient(145deg,#39272a,#211c1b);border:1px solid #bd9452;border-radius:9px;padding:12px;box-shadow:0 8px 30px #0008;z-index:4}#recruitPanel[hidden]{display:none}.rhead{display:flex;align-items:center;gap:10px}.rhead img{width:64px;height:64px;object-fit:contain}.rhead strong{font: bold 21px Georgia;color:#f0cc87}.rhead button{margin-left:auto;padding:5px 9px}.rsub{font-size:12px;color:#c6b69d;margin:8px 0}.runit{display:flex;align-items:center;gap:8px;border-top:1px solid #69513b;padding:6px 0}.runit img{width:42px;height:48px;object-fit:contain}.runit div{flex:1}.runit small{display:block;letter-spacing:0;font-size:11px}.runit button{padding:6px 9px}.rq{border-top:1px solid #69513b;padding:7px 0;font-size:12px}.rq progress{width:100%;height:9px;accent-color:#e2b65e}#recruitPanel h3{font-size:12px;letter-spacing:1px;color:#e3bc76;margin:12px 0 5px}#train,#unitType,#recruit{display:none} </style><body><header><div><small>EMBERHOLD KINGDOM</small><strong>RTS Edition · 5.0 Siege of Emberhold</strong></div><div id="resources"></div><small><span id="status"></span></small></header><main><canvas id="map" tabindex="0" aria-label="Kingdom map"></canvas><div id="hint">Select a unit, then click the ground to move.</div><div id="camera"><button id="minus">−</button><button id="plus">+</button><button id="home">Center</button><button id="fullBtn" hidden aria-label="Fullscreen">⛶</button></div><aside id="breedPanel" hidden aria-label="Breeding" style="position:absolute;z-index:5;top:12px;left:12px;max-width:calc(100% - 24px);padding:12px;background:#39272a;border:1px solid #bd9452;border-radius:8px">
 <strong>Breeding</strong>
 <div><label for="breedFirst">Character 1</label> <select id="breedFirst"></select></div>
 <div><label for="breedSecond">Character 2</label> <select id="breedSecond"></select></div>
@@ -79,7 +79,39 @@ header,footer{background:linear-gradient(120deg,#412427,#22191b);border-color:#b
 <div id="questTracker" role="button" tabindex="0" aria-label="Current quest"></div>
 <aside id="questLog" hidden aria-label="Quest log"><div class="head"><strong>Kingdom Quests</strong><button id="questClose" aria-label="Close">×</button></div><div id="questList"></div></aside>
 <aside id="merchantPanel" hidden aria-label="Wandering merchant"></aside>
-<div id="toast"><b></b><span></span></div><aside id="recruitPanel" hidden aria-label="Building recruitment"></aside></main><footer><canvas id="mini" width="140" height="84" aria-label="Minimap"></canvas><section><strong id="selection">No unit selected</strong><p id="detail">Click a villager or soldier. Shift-click to select multiple units.</p></section><nav><button id="workers">Villagers</button><button id="army">Army</button><button id="stop">Stop</button><button id="train">Train villager (30 food)</button><select id="buildType"><option value="house">House · 30W 10S</option><option value="barn">Animal Barn · 55W 25S</option><option value="farm">Farm · 25W 20G</option><option value="barracks">Barracks · 60W 40S</option><option value="wall">Stone Wall · 12S</option><option value="goldmine">Gold Quarry · 55W 40S</option><option value="tower">Tower · 40W 60S</option><option value="quarry">Quarry · 30W 40G</option><option value="lumber">Lumber · 30G 5S</option><option value="sanctum">Breeding Sanctum · 80W 70S 50G</option><option value="academy">Royal Academy · 120W 100S 100G</option><option value="valhall">Valkyrie Hall · 140W 110S 120G</option><option value="dojo">Samurai Dojo · 130W 90S 140G</option><option value="clinic">Healing Center · 75W 45S 50G</option><option value="magic">Magic Tower · 80W 100S 120G</option><option value="nest">Dragon Nest · 150W 180S 200G</option></select><button id="build">Build</button><button id="breedToggle" aria-expanded="false">Breed</button><button id="fantasyToggle" aria-expanded="false">Relics & Magic</button><button id="editBase" aria-pressed="false">Edit Base</button><button id="devToggle" hidden>Dev Cheats</button><select id="unitType"></select><button id="recruit">Recruit</button><button id="raidNow">Call raid</button><button id="save">Save</button><button id="reset">New realm</button></nav></footer><style>header,footer{position:relative}header::after,footer::before{content:'';position:absolute;left:0;right:0;height:9px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='9' viewBox='0 0 28 9'><rect width='28' height='9' fill='%235a1f26'/><path d='M0 9 7 1 14 9Z' fill='%23d8b365'/><path d='M14 9 21 1 28 9Z' fill='%23d8b365'/><path d='M4 9 7 5 10 9Z' fill='%235a1f26'/><path d='M18 9 21 5 24 9Z' fill='%235a1f26'/><path d='M14 0 15.5 2 14 4 12.5 2Z' fill='%23f4d58a'/><path d='M0 0 1.5 2 0 4Z M28 0 26.5 2 28 4Z' fill='%23f4d58a'/></svg>") repeat-x;filter:drop-shadow(0 2px 2px #0008)}header::after{bottom:-9px}footer::before{top:-9px;transform:scaleY(-1)}#langToggle{padding:6px 10px;font-weight:700;letter-spacing:1px;margin-left:4px}</style><script>
+<style>
+/* ---- Phone & tablet layout ---- */
+header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+footer{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#rotateHint{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:#1d1414f2;color:#ffe2a3;font:bold 20px Georgia}
+#rotateHint .phone{width:56px;height:92px;border:4px solid #d8b365;border-radius:10px;animation:rot 2s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@media (pointer:coarse){button{min-height:38px}#camera button{min-width:40px}select{min-height:38px}}
+@media (orientation:portrait) and (max-width:760px){body:not(.portraitOk) #rotateHint{display:flex}}
+@media (max-height:560px),(max-width:760px){
+ header,footer{gap:8px;padding-top:4px;padding-bottom:4px}
+ header>div:first-child{display:none}
+ #resources{gap:4px;font-size:12px;flex-wrap:nowrap}#resources span{padding:3px 6px}
+ #status{font-size:11px;max-width:40vw;letter-spacing:0}header small{letter-spacing:0}
+ #langToggle{padding:4px 8px;min-height:30px}
+ footer{min-height:0;flex-wrap:nowrap}
+ #mini{width:84px;height:auto;flex:none}
+ footer section{min-width:0;flex:0 1 150px;overflow:hidden}footer section strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ footer section p{display:none}
+ footer nav{flex:1;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ footer nav::-webkit-scrollbar{display:none}
+ footer nav>*{flex:none}footer button{padding:6px 10px;font-size:12px}footer select{max-width:150px;font-size:12px;padding:5px}
+ #hint{top:6px;left:6px;max-width:52%;font-size:11px;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #camera{top:6px;right:6px;padding:4px}#camera button{padding:4px 8px}
+ #questTracker{top:auto;bottom:6px;left:6px;width:min(220px,40vw);padding:5px 8px}#questTracker b{font-size:12px}#questTracker .qg,#questTracker .qr{font-size:10px}#questTracker .qbar{margin:3px 0}
+ #recruitPanel{right:6px;bottom:6px;max-height:calc(100% - 12px);width:min(360px,58vw);padding:8px}
+ .rhead img{width:42px;height:42px}.rhead strong{font-size:16px}
+ .fpanel,#questLog,#breedPanel{top:6px!important;left:6px!important;max-height:calc(100% - 12px)!important;overflow:auto;width:min(340px,60vw)!important}
+ #merchantPanel{top:44px;right:6px;width:min(250px,45vw)}
+ #spellBar{bottom:6px;padding:4px;gap:4px}
+ #toast b{font-size:22px}
+}
+</style><div id="rotateHint"><div class="phone"></div><div id="rotateText">Turn your phone sideways for the best experience</div><button id="rotateOk">Continue anyway</button></div><div id="toast"><b></b><span></span></div><aside id="recruitPanel" hidden aria-label="Building recruitment"></aside></main><footer><canvas id="mini" width="140" height="84" aria-label="Minimap"></canvas><section><strong id="selection">No unit selected</strong><p id="detail">Click a villager or soldier. Shift-click to select multiple units.</p></section><nav><button id="workers">Villagers</button><button id="army">Army</button><button id="stop">Stop</button><button id="train">Train villager (30 food)</button><select id="buildType"><option value="house">House · 30W 10S</option><option value="barn">Animal Barn · 55W 25S</option><option value="farm">Farm · 25W 20G</option><option value="barracks">Barracks · 60W 40S</option><option value="wall">Stone Wall · 12S</option><option value="goldmine">Gold Quarry · 55W 40S</option><option value="tower">Tower · 40W 60S</option><option value="quarry">Quarry · 30W 40G</option><option value="lumber">Lumber · 30G 5S</option><option value="sanctum">Breeding Sanctum · 80W 70S 50G</option><option value="academy">Royal Academy · 120W 100S 100G</option><option value="valhall">Valkyrie Hall · 140W 110S 120G</option><option value="dojo">Samurai Dojo · 130W 90S 140G</option><option value="clinic">Healing Center · 75W 45S 50G</option><option value="magic">Magic Tower · 80W 100S 120G</option><option value="nest">Dragon Nest · 150W 180S 200G</option></select><button id="build">Build</button><button id="breedToggle" aria-expanded="false">Breed</button><button id="fantasyToggle" aria-expanded="false">Relics & Magic</button><button id="editBase" aria-pressed="false">Edit Base</button><button id="devToggle" hidden>Dev Cheats</button><select id="unitType"></select><button id="recruit">Recruit</button><button id="raidNow">Call raid</button><button id="save">Save</button><button id="reset">New realm</button></nav></footer><style>header,footer{position:relative}header::after,footer::before{content:'';position:absolute;left:0;right:0;height:9px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='9' viewBox='0 0 28 9'><rect width='28' height='9' fill='%235a1f26'/><path d='M0 9 7 1 14 9Z' fill='%23d8b365'/><path d='M14 9 21 1 28 9Z' fill='%23d8b365'/><path d='M4 9 7 5 10 9Z' fill='%235a1f26'/><path d='M18 9 21 5 24 9Z' fill='%235a1f26'/><path d='M14 0 15.5 2 14 4 12.5 2Z' fill='%23f4d58a'/><path d='M0 0 1.5 2 0 4Z M28 0 26.5 2 28 4Z' fill='%23f4d58a'/></svg>") repeat-x;filter:drop-shadow(0 2px 2px #0008)}header::after{bottom:-9px}footer::before{top:-9px;transform:scaleY(-1)}#langToggle{padding:6px 10px;font-weight:700;letter-spacing:1px;margin-left:4px}</style><script>
 // ---- Bahasa Melayu (BM) translation layer ----
 // Game code stays in English; this layer translates everything the player sees
 // (page text, canvas labels, dialogs). Toggle BM/EN with the button in the header.
@@ -268,6 +300,8 @@ const PHRASES={
  'Valkyrie Hall':'Dewan Valkyrie','Samurai Dojo':'Dojo Samurai','Sky Dive':'Terjunan Langit',
  'Sky Dive: leaps onto distant enemies, hits everyone nearby and heals allies · every 10s':'Terjunan Langit: melompat ke musuh yang jauh, menyerang semua di sekeliling dan merawat rakan · setiap 10s',
  'Iaido strike: first hit on each enemy deals double damage · attacks very fast':'Tetakan Iaido: pukulan pertama pada setiap musuh dua kali ganda · menyerang sangat laju',
+ 'Tap a building to recruit · tap a unit, then its destination · drag to move the map · pinch to zoom · hold and drag to select many':'Ketik bangunan untuk rekrut · ketik unit, kemudian destinasi · seret untuk alih peta · cubit untuk zum · tekan lama dan seret untuk pilih ramai',
+ 'Tap again to build here':'Tekan sekali lagi untuk bina di sini','Turn your phone sideways for the best experience':'Pusingkan telefon ke landskap untuk pengalaman terbaik','Continue anyway':'Teruskan juga','Fullscreen':'Skrin penuh',
  'Gather':'Kumpul','Attacking the':'Menyerang','raiders':'perompak','raid':'serangan','enemy':'musuh','Unit':'Unit','Close':'Tutup'
 };
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -525,7 +559,7 @@ function drawDragonFlight(u,p,h,now,motion){
     ctx.rotate(lean*unitFacing(u)+Math.sin(phase)*.035+motion.angle);
     ctx.scale(unitFacing(u),1);
     if(u.lineage?.tint)ctx.filter='hue-rotate('+u.lineage.tint+'deg)';
-    img(u.type,{x:0,y:0},h);
+    drawDragonSprite(u.type,h,now,u);
     ctx.restore();
     return lift;
 }
@@ -617,7 +651,7 @@ if(DRAGON_GLOW[kind]){
     if(u.flash>.38)ctx.filter='brightness(1.9) saturate(.6)';
     else if(u.frostSlow>0)ctx.filter='saturate(.3) brightness(1.2) sepia(.25) hue-rotate(165deg)';
     const art=u.lineage?.dragonborn?'dragonborn-'+u.lineage.element:kind;
-    if(!img(art,{x:0,y:0},h)&&art!==kind)img(kind,{x:0,y:0},h);
+    if(!drawWalker(art,h,walking,phase)&&art!==kind)drawWalker(kind,h,walking,phase);
     ctx.restore();
 }
 drawStatus(u,p,h);drawActionEffect(motion,p,h,u);
@@ -710,7 +744,7 @@ function draw(){ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(W/2,H/2,3
     ctx.restore()}drawMarkers();drawFantasyGround();drawChests();let all=[...outskirtsSites.map(site=>({...site,kind:'outskirts'})),...S.buildings.map(o=>({x:o.x,y:o.y,type:o.type,building:o,kind:'building'})),...S.nodes.map(o=>({...o,kind:'node'})),...S.animals.filter(a=>!a.captured).map(o=>({...o,kind:'animal'})),...S.units.concat(combatEnemies()).map(unit=>({x:unit.x,y:unit.y,kind:'unit',unit}))];all.sort((a,b)=>a.x+a.y+(a.kind==='building'?sizeOf(a)*.6:0)-b.x-b.y-(b.kind==='building'?sizeOf(b)*.6:0));for(let o of all){let p=project(o.x,o.y);if(o.kind==='outskirts')drawOutskirtsSite(o,p);else if(o.kind==='node'){drawNode(o,p);drawResourceStock(o,p)}else if(o.kind==='animal')drawAnimal(o,p);else if(o.kind==='building'){drawBuilding(o.building,p)}else drawUnit(o.unit,p)}drawLightningLinks();drawFantasyMarkers();drawSpellFx();if(box){ctx.strokeStyle='#e6fca1';ctx.fillStyle='#d5ff7720';ctx.fillRect(box.x,box.y,box.w,box.h);ctx.strokeRect(box.x,box.y,box.w,box.h)}mc.fillStyle='#45673c';mc.fillRect(0,0,140,84);for(const n of S.nodes)if(n.left>0){mc.fillStyle=n.type==='wood'?'#234b30':'#c1b589';mc.fillRect(n.x/N*140,n.y/N*84,2,2)}for(const u of S.units){mc.fillStyle=selected.has(u.id)?'#fff5a2':'#f4c367';mc.fillRect(u.x/N*140,u.y/N*84,3,3)}drawRaidMap();for(const site of FANTASY_SITES){
     mc.fillStyle=site.color;mc.fillRect(site.x/N*140-2,site.y/N*84-2,4,4);
 }mc.strokeStyle='#f5df9b';mc.strokeRect(camera.x/N*140-10,camera.y/N*84-7,20,14)}
-function ui(){ updateFantasyPanel(); $('status').dataset.danger=!S.lost&&!S.victory&&(S.enemies.length>0||S.raid<=25);$('status').textContent=S.lost?'Town Hall destroyed · New realm to retry':S.victory?'Kingdom defended! Press Endless Mode to keep playing':`${S.endless?'Endless wave '+S.wave+' · Best '+(S.best||S.wave):'Wave '+S.wave+'/10'} · ${S.enemies.length?raidLane(S.wave).name+' raid · '+S.enemies.length+' enemies':'Next: '+raidLane(S.wave+1).name+' · '+Math.ceil(S.raid)+'s'} · Hall ${Math.ceil(S.buildings.find(b=>b.type==='hall')?.hp??HALL_HP)} HP · Pop. ${S.units.length}+${queuedCount()}/${capacity()}`; $('resources').innerHTML=['gold','wood','stone','food'].map(k=>`<span>${k.toUpperCase()} <b>${Math.floor(S.res[k])}</b></span>`).join('')+(magicTowers()?`<span class="manaRes">MANA <b>${Math.floor(S.fantasy.mana)}/${manaMax()}</b></span>`:'');renderSpellBar();let us=S.units.filter(u=>selected.has(u.id));$('selection').textContent=us.length?`${us.length} selected · ${us.filter(u=>u.type==='villager').length} villagers`:'No unit selected';$('detail').textContent=us.length?(us.length===1&&us[0].type==='villager'?UN[us[0].role]+' · '+(JOB[us[0].role]?'Gather '+JOB[us[0].role].join(' / ')+(us[0].role==='farmer'?' · Click Farm to grow wheat':us[0].role==='miner'?' · Click Gold Quarry to mine gold':''):'Capture goat or cow near a barn'):us.length===1&&us[0].lineage?us[0].lineage.name+' · '+Math.ceil(us[0].hp)+' / '+us[0].max+' HP':us.length===1&&us[0].type==='healer'?'Healer · Automatically heals injured allies nearby. Click ground to move.':'Click ground to move, resource to gather, or enemy to attack.'):'Select a unit, or drag a box around several units.';$('hint').textContent=performance.now()<noticeUntil?notice:'Click a building to recruit · click unit then destination · right-drag to pan';$('train').disabled=S.res.food<30||S.units.length>=capacity(); $('raidNow').disabled=!!(S.lost||S.enemies.length);$('raidNow').textContent=S.victory?'Endless Mode':'Call raid';$('build').textContent=placing?'Cancel '+BN[placing]:'Build'; $('buildType').disabled=!!placing;renderRecruit();renderBreeding();questTick();renderQuests();renderMerchant();}
+function ui(){ updateFantasyPanel(); $('status').dataset.danger=!S.lost&&!S.victory&&(S.enemies.length>0||S.raid<=25);$('status').textContent=S.lost?'Town Hall destroyed · New realm to retry':S.victory?'Kingdom defended! Press Endless Mode to keep playing':`${S.endless?'Endless wave '+S.wave+' · Best '+(S.best||S.wave):'Wave '+S.wave+'/10'} · ${S.enemies.length?raidLane(S.wave).name+' raid · '+S.enemies.length+' enemies':'Next: '+raidLane(S.wave+1).name+' · '+Math.ceil(S.raid)+'s'} · Hall ${Math.ceil(S.buildings.find(b=>b.type==='hall')?.hp??HALL_HP)} HP · Pop. ${S.units.length}+${queuedCount()}/${capacity()}`; $('resources').innerHTML=['gold','wood','stone','food'].map(k=>`<span>${k.toUpperCase()} <b>${Math.floor(S.res[k])}</b></span>`).join('')+(magicTowers()?`<span class="manaRes">MANA <b>${Math.floor(S.fantasy.mana)}/${manaMax()}</b></span>`:'');renderSpellBar();let us=S.units.filter(u=>selected.has(u.id));$('selection').textContent=us.length?`${us.length} selected · ${us.filter(u=>u.type==='villager').length} villagers`:'No unit selected';$('detail').textContent=us.length?(us.length===1&&us[0].type==='villager'?UN[us[0].role]+' · '+(JOB[us[0].role]?'Gather '+JOB[us[0].role].join(' / ')+(us[0].role==='farmer'?' · Click Farm to grow wheat':us[0].role==='miner'?' · Click Gold Quarry to mine gold':''):'Capture goat or cow near a barn'):us.length===1&&us[0].lineage?us[0].lineage.name+' · '+Math.ceil(us[0].hp)+' / '+us[0].max+' HP':us.length===1&&us[0].type==='healer'?'Healer · Automatically heals injured allies nearby. Click ground to move.':'Click ground to move, resource to gather, or enemy to attack.'):'Select a unit, or drag a box around several units.';$('hint').textContent=performance.now()<noticeUntil?notice:(TOUCH_UI?'Tap a building to recruit · tap a unit, then its destination · drag to move the map · pinch to zoom · hold and drag to select many':'Click a building to recruit · click unit then destination · right-drag to pan');$('train').disabled=S.res.food<30||S.units.length>=capacity(); $('raidNow').disabled=!!(S.lost||S.enemies.length);$('raidNow').textContent=S.victory?'Endless Mode':'Call raid';$('build').textContent=placing?'Cancel '+BN[placing]:'Build'; $('buildType').disabled=!!placing;renderRecruit();renderBreeding();questTick();renderQuests();renderMerchant();}
 function choose(ids,add=false){buildingSelected=null;if(!add)selected.clear();ids.forEach(id=>selected.add(id));ui()}
 
 
@@ -1201,6 +1235,35 @@ function valkyrieDive(u,target,a,dt){
         return true;
     }
     return false;
+}
+
+const TOUCH_UI=matchMedia('(pointer:coarse)').matches;
+// ---- Sprite animation from a single image: wing flaps & walking strides ----
+function spriteDims(name,h){const i=sprites[name];if(!i||!i.complete||!i.naturalWidth)return null;return{i,w:h*i.naturalWidth/i.naturalHeight,h,nw:i.naturalWidth,nh:i.naturalHeight}}
+function spritePart(d,fx0,fy0,fx1,fy1){
+    ctx.drawImage(d.i,fx0*d.nw,fy0*d.nh,(fx1-fx0)*d.nw,(fy1-fy0)*d.nh,-d.w/2+fx0*d.w,-d.h+fy0*d.h,(fx1-fx0)*d.w,(fy1-fy0)*d.h);
+}
+const WING={x:.76,y:.40};
+function drawDragonSprite(name,h,now,u){
+    const d=spriteDims(name,h);if(!d)return img(name,{x:0,y:0},h);
+    const k=(1-Math.cos(now/(u.target?95:170)+u.id))/2; // 0 = wing up, 1 = wing down
+    spritePart(d,0,WING.y,1,1);
+    spritePart(d,WING.x,0,1,WING.y+.004);
+    const ax=-d.w/2+WING.x*d.w,ay=-d.h+WING.y*d.h;
+    ctx.save();ctx.translate(ax,ay);ctx.transform(1-.06*k,0,-.12*k,1-.45*k,0,0);ctx.translate(-ax,-ay);
+    spritePart(d,0,0,WING.x+.004,WING.y+.004);
+    ctx.restore();
+    return true;
+}
+function drawWalker(name,h,walking,phase){
+    const d=spriteDims(name,h);if(!d||!walking)return img(name,{x:0,y:0},h);
+    const HIP=.70,s=Math.sin(phase)*.24,hipY=-d.h+HIP*d.h;
+    spritePart(d,0,0,1,HIP+.004);
+    for(const [x0,x1,sg] of [[0,.502,1],[.498,1,-1]]){
+        ctx.save();ctx.translate(0,hipY);ctx.transform(1,0,s*sg,1,0,0);ctx.translate(0,-hipY);
+        spritePart(d,x0,HIP,x1,1);ctx.restore();
+    }
+    return true;
 }
 function formationSlot(p,i,n){
     // square-ish block centred on the click, 0.6 tiles apart
@@ -2081,4 +2144,72 @@ $('devRaid').onclick=()=>{
 };
 $('raidNow').onclick=()=>{if(S.victory&&!S.lost){S.endless=true;S.victory=false;S.raid=25;showToast('Endless Mode','Raids grow stronger every wave. How long can you last?');save();ui();return}if(!S.enemies.length&&!S.lost&&!S.victory){S.raid=Math.min(S.raid,5);say('Raid called from '+raidLane(S.wave+1).name)}};
 ui();requestAnimationFrame(frame);setInterval(save,5000);
+
+// ---- Touch controls: 1 finger pans, pinch zooms, tap acts, long-press drags a selection box ----
+(()=>{
+    const orig={down:cv.onpointerdown,move:cv.onpointermove,up:cv.onpointerup,cancel:cv.onpointercancel};
+    const touches=new Map();let mode=null,start=null,pinch=null,lp=0,ghost=null;
+    const fake=(e,x,y)=>({offsetX:x??e.offsetX,offsetY:y??e.offsetY,button:0,shiftKey:false,altKey:false,pointerId:e.pointerId});
+    const reset=()=>{touches.clear();mode=null;pinch=null;clearTimeout(lp);drag=null;box=null};
+    function startPinch(){
+        const [a,b]=[...touches.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+        pinch={d:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),zoom,world:unproject(mx,my)};
+    }
+    cv.onpointerdown=e=>{
+        if(e.pointerType!=='touch')return orig.down(e);
+        try{cv.setPointerCapture(e.pointerId)}catch(_){}
+        touches.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+        if(touches.size===1){
+            if(placing||editingBase||castMode){mode='orig';preview=unproject(e.offsetX,e.offsetY);return orig.down(fake(e))}
+            mode='tap';start={x:e.offsetX,y:e.offsetY,cx:camera.x,cy:camera.y};camGoal=null;
+            clearTimeout(lp);
+            lp=setTimeout(()=>{if(mode!=='tap')return;mode='box';navigator.vibrate?.(12);
+                const p=unproject(start.x,start.y);addMarker(p.x,p.y,'#ffffff');orig.down(fake(e,start.x,start.y));},420);
+        }else if(touches.size===2){
+            clearTimeout(lp);drag=null;box=null;mode='pinch';startPinch();
+        }
+    };
+    cv.onpointermove=e=>{
+        if(e.pointerType!=='touch')return orig.move(e);
+        const t=touches.get(e.pointerId);if(!t)return;t.x=e.offsetX;t.y=e.offsetY;
+        if(mode==='orig'||mode==='box')return orig.move(e);
+        if(mode==='tap'&&Math.hypot(e.offsetX-start.x,e.offsetY-start.y)>10){mode='pan';clearTimeout(lp)}
+        if(mode==='pan'){
+            const dx=e.offsetX-start.x,dy=e.offsetY-start.y;
+            camera.x=clamp(start.cx-(dx/(32*zoom)+dy/(16*zoom))/2,0,N);
+            camera.y=clamp(start.cy-(-dx/(32*zoom)+dy/(16*zoom))/2,0,N);
+        }else if(mode==='pinch'&&touches.size>=2){
+            const [a,b]=[...touches.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+            zoom=clamp(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,.55,2.1);zoomGoal=null;
+            const after=unproject(mx,my);
+            camera.x=clamp(camera.x+pinch.world.x-after.x,0,N);camera.y=clamp(camera.y+pinch.world.y-after.y,0,N);
+        }
+    };
+    cv.onpointerup=e=>{
+        if(e.pointerType!=='touch')return orig.up(e);
+        touches.delete(e.pointerId);clearTimeout(lp);
+        if(mode==='orig'){
+            // building: first tap previews the spot, a second tap there confirms
+            if(placing&&placing!=='wall'&&!editingBase){
+                const p=unproject(e.offsetX,e.offsetY),c=candidate(p);
+                if(!ghost||Math.hypot(c.x-ghost.x,c.y-ghost.y)>.6){ghost=c;preview=p;drag=null;box=null;say('Tap again to build here');mode=null;return}
+                ghost=null;
+            }
+            orig.up(fake(e));
+        }else if(mode==='box')orig.up(fake(e));
+        else if(mode==='tap')click(e.offsetX,e.offsetY,false,false);
+        if(!touches.size)mode=null;
+        else if(mode==='pinch'){mode='pinchEnd'}
+    };
+    cv.onpointercancel=e=>{reset();orig.cancel?.(e)};
+    // fullscreen + landscape lock for phones that allow it
+    const fb=$('fullBtn'),touchy=matchMedia('(pointer:coarse)').matches;
+    if(touchy&&document.fullscreenEnabled){
+        fb.hidden=false;
+        fb.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}}catch(_){}};
+    }
+    $('rotateOk').onclick=()=>document.body.classList.add('portraitOk');
+    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+
 </script></body></html>
