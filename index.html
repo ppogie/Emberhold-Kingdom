@@ -111,7 +111,8 @@ footer{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,e
  #spellBar{bottom:6px;padding:4px;gap:4px}
  #toast b{font-size:22px}
 }
-</style><div id="rotateHint"><div class="phone"></div><div id="rotateText">Turn your phone sideways for the best experience</div><button id="rotateOk">Continue anyway</button></div><div id="toast"><b></b><span></span></div><aside id="recruitPanel" hidden aria-label="Building recruitment"></aside></main><footer><canvas id="mini" width="140" height="84" aria-label="Minimap"></canvas><section><strong id="selection">No unit selected</strong><p id="detail">Click a villager or soldier. Shift-click to select multiple units.</p></section><nav><button id="workers">Villagers</button><button id="army">Army</button><button id="stop">Stop</button><button id="train">Train villager (30 food)</button><select id="buildType"><option value="house">House · 30W 10S</option><option value="barn">Animal Barn · 55W 25S</option><option value="farm">Farm · 25W 20G</option><option value="barracks">Barracks · 60W 40S</option><option value="wall">Stone Wall · 12S</option><option value="goldmine">Gold Quarry · 55W 40S</option><option value="tower">Tower · 40W 60S</option><option value="quarry">Quarry · 30W 40G</option><option value="lumber">Lumber · 30G 5S</option><option value="sanctum">Breeding Sanctum · 80W 70S 50G</option><option value="academy">Royal Academy · 120W 100S 100G</option><option value="valhall">Valkyrie Hall · 140W 110S 120G</option><option value="dojo">Samurai Dojo · 130W 90S 140G</option><option value="clinic">Healing Center · 75W 45S 50G</option><option value="magic">Magic Tower · 80W 100S 120G</option><option value="nest">Dragon Nest · 150W 180S 200G</option></select><button id="build">Build</button><button id="breedToggle" aria-expanded="false">Breed</button><button id="fantasyToggle" aria-expanded="false">Relics & Magic</button><button id="editBase" aria-pressed="false">Edit Base</button><button id="devToggle" hidden>Dev Cheats</button><select id="unitType"></select><button id="recruit">Recruit</button><button id="raidNow">Call raid</button><button id="save">Save</button><button id="reset">New realm</button></nav></footer><style>header,footer{position:relative}header::after,footer::before{content:'';position:absolute;left:0;right:0;height:9px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='9' viewBox='0 0 28 9'><rect width='28' height='9' fill='%235a1f26'/><path d='M0 9 7 1 14 9Z' fill='%23d8b365'/><path d='M14 9 21 1 28 9Z' fill='%23d8b365'/><path d='M4 9 7 5 10 9Z' fill='%235a1f26'/><path d='M18 9 21 5 24 9Z' fill='%235a1f26'/><path d='M14 0 15.5 2 14 4 12.5 2Z' fill='%23f4d58a'/><path d='M0 0 1.5 2 0 4Z M28 0 26.5 2 28 4Z' fill='%23f4d58a'/></svg>") repeat-x;filter:drop-shadow(0 2px 2px #0008)}header::after{bottom:-9px}footer::before{top:-9px;transform:scaleY(-1)}#langToggle{padding:6px 10px;font-weight:700;letter-spacing:1px;margin-left:4px}</style><script>
+</style><style>.lvlRes{border-color:#7fe3ff!important;color:#cdf6ff;position:relative;padding-bottom:7px!important}.lvlRes i{position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:linear-gradient(90deg,#7fe3ff var(--p),#1b2a30 var(--p))}
+.upg{border-top:1px solid #69513b;margin-top:6px;padding-top:2px}.upg small{display:block;letter-spacing:0;font-size:12px;color:#d8c8a8;margin:3px 0}.upg .ublock{color:#ffb38a}.upg button{width:100%;margin-top:5px}.upg progress{width:100%;height:9px;accent-color:#7fe3ff}</style><div id="rotateHint"><div class="phone"></div><div id="rotateText">Turn your phone sideways for the best experience</div><button id="rotateOk">Continue anyway</button></div><div id="toast"><b></b><span></span></div><aside id="recruitPanel" hidden aria-label="Building recruitment"></aside></main><footer><canvas id="mini" width="140" height="84" aria-label="Minimap"></canvas><section><strong id="selection">No unit selected</strong><p id="detail">Click a villager or soldier. Shift-click to select multiple units.</p></section><nav><button id="workers">Villagers</button><button id="army">Army</button><button id="stop">Stop</button><button id="train">Train villager (30 food)</button><select id="buildType"><option value="house">House · 30W 10S</option><option value="barn">Animal Barn · 55W 25S</option><option value="farm">Farm · 25W 20G</option><option value="barracks">Barracks · 60W 40S</option><option value="wall">Stone Wall · 12S</option><option value="goldmine">Gold Quarry · 55W 40S</option><option value="tower">Tower · 40W 60S</option><option value="quarry">Quarry · 30W 40G</option><option value="lumber">Lumber · 30G 5S</option><option value="sanctum">Breeding Sanctum · 80W 70S 50G</option><option value="academy">Royal Academy · 120W 100S 100G</option><option value="valhall">Valkyrie Hall · 140W 110S 120G</option><option value="dojo">Samurai Dojo · 130W 90S 140G</option><option value="clinic">Healing Center · 75W 45S 50G</option><option value="magic">Magic Tower · 80W 100S 120G</option><option value="nest">Dragon Nest · 150W 180S 200G</option></select><button id="build">Build</button><button id="breedToggle" aria-expanded="false">Breed</button><button id="fantasyToggle" aria-expanded="false">Relics & Magic</button><button id="editBase" aria-pressed="false">Edit Base</button><button id="devToggle" hidden>Dev Cheats</button><select id="unitType"></select><button id="recruit">Recruit</button><button id="raidNow">Call raid</button><button id="save">Save</button><button id="reset">New realm</button></nav></footer><style>header,footer{position:relative}header::after,footer::before{content:'';position:absolute;left:0;right:0;height:9px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='9' viewBox='0 0 28 9'><rect width='28' height='9' fill='%235a1f26'/><path d='M0 9 7 1 14 9Z' fill='%23d8b365'/><path d='M14 9 21 1 28 9Z' fill='%23d8b365'/><path d='M4 9 7 5 10 9Z' fill='%235a1f26'/><path d='M18 9 21 5 24 9Z' fill='%235a1f26'/><path d='M14 0 15.5 2 14 4 12.5 2Z' fill='%23f4d58a'/><path d='M0 0 1.5 2 0 4Z M28 0 26.5 2 28 4Z' fill='%23f4d58a'/></svg>") repeat-x;filter:drop-shadow(0 2px 2px #0008)}header::after{bottom:-9px}footer::before{top:-9px;transform:scaleY(-1)}#langToggle{padding:6px 10px;font-weight:700;letter-spacing:1px;margin-left:4px}</style><script>
 // ---- Bahasa Melayu (BM) translation layer ----
 // Game code stays in English; this layer translates everything the player sees
 // (page text, canvas labels, dialogs). Toggle BM/EN with the button in the header.
@@ -302,6 +303,15 @@ const PHRASES={
  'Iaido strike: first hit on each enemy deals double damage · attacks very fast':'Tetakan Iaido: pukulan pertama pada setiap musuh dua kali ganda · menyerang sangat laju',
  'Tap a building to recruit · tap a unit, then its destination · drag to move the map · pinch to zoom · hold and drag to select many':'Ketik bangunan untuk rekrut · ketik unit, kemudian destinasi · seret untuk alih peta · cubit untuk zum · tekan lama dan seret untuk pilih ramai',
  'Tap again to build here':'Tekan sekali lagi untuk bina di sini','Turn your phone sideways for the best experience':'Pusingkan telefon ke landskap untuk pengalaman terbaik','Continue anyway':'Teruskan juga','Fullscreen':'Skrin penuh',
+ 'Kingdom Level':'Tahap Kerajaan','Town Hall can now reach level':'Istana kini boleh capai tahap','Requires Kingdom Level':'Perlu Tahap Kerajaan',
+ 'Upgrade the Town Hall first':'Naik taraf Istana dahulu','Upgrading':'Sedang naik taraf','upgraded to level':'dinaik taraf ke tahap','Max level':'Tahap maksimum',
+ 'LEVEL':'TAHAP','Upgrade':'Naik Taraf','promoted to':'naik pangkat ke','Rank:':'Pangkat:','max rank':'pangkat tertinggi',
+ 'Veteran':'Veteran','Elite':'Elit','Hero':'Wira','Legend':'Lagenda',
+ 'Hall HP +25% · other buildings can reach this level':'HP Istana +25% · bangunan lain boleh capai tahap ini','+2 population':'+2 penduduk',
+ 'Harvest +25% · food gathering +15%':'Hasil tuaian +25% · kutipan makanan +15%','Harvest +25%':'Hasil tuaian +25%',
+ 'Wood gathering +15% · faster training':'Kutipan kayu +15% · latihan lebih cepat','Stone and gold gathering +15% · faster training':'Kutipan batu dan emas +15% · latihan lebih cepat',
+ 'Damage +25% · longer range':'Kerosakan +25% · jarak lebih jauh','Healing +30% · faster training':'Rawatan +30% · latihan lebih cepat','Mana +25% · faster training':'Sakti +25% · latihan lebih cepat',
+ 'Training 10% faster · from level 3 new soldiers start as Veterans':'Latihan 10% lebih cepat · dari tahap 3 askar baharu terus jadi Veteran',
  'Gather':'Kumpul','Attacking the':'Menyerang','raiders':'perompak','raid':'serangan','enemy':'musuh','Unit':'Unit','Close':'Tutup'
 };
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -476,6 +486,7 @@ function buildAt(p,plots=[candidate(p)]){
     }
     for(const [k,v] of Object.entries(COST[placing]))S.res[k]-=v*plots.length;
     for(const b of plots)S.buildings.push({...b,left:defense||instantDevelopment?0:8,hp:DEFENSE_HP[b.type]});
+    kingdomXP(defense?plots.length:10);
     if(defense)defenseRevision++;
     say(plots.length>1?plots.length+' wall tiles placed':'Building placed: '+BN[placing]);
     if(!defense){placing=null;preview=null}
@@ -676,7 +687,7 @@ if(b.type==='goldmine'){
     ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff0a4';
     ctx.fillText('◆',v.x,v.y-12*zoom);
 }
-if(b.left>0){ctx.fillStyle='#ebc46b';ctx.fillRect(v.x-18*zoom,v.y+3,36*zoom*(1-b.left/(DEFENSE_HP[b.type]?3:8)),4*zoom)}if(DEFENSE_HP[b.type]&&!sel&&b.hp===wallLevel(b).hp)return;let label=(BN[b.type]||b.type)+' · '+(DEFENSE_HP[b.type]?'Lv. '+(b.level||1)+' · '+Math.ceil(b.hp)+' HP':sizeOf(b)+'×'+sizeOf(b)),fs=clamp(10*zoom,10,15);ctx.font=`600 ${fs}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';let w=ctx.measureText(label).width+14,h=fs+8,x=v.x-w/2,y=p.y+sizeOf(b)*16*zoom+3;ctx.fillStyle='#211b19ed';ctx.fillRect(x,y,w,h);ctx.strokeStyle=sel?'#eddb8a':'#98743d';ctx.strokeRect(x,y,w,h);ctx.fillStyle='#f7e5b6';ctx.fillText(label,v.x,y+h/2);ctx.textBaseline='alphabetic'}
+if(b.upgrading>0){const tot=upgradeTime(b,(b.level||1));ctx.fillStyle='#211b19';ctx.fillRect(v.x-19*zoom,v.y+2,38*zoom,6*zoom);ctx.fillStyle='#7fe3ff';ctx.fillRect(v.x-18*zoom,v.y+3,36*zoom*(1-b.upgrading/tot),4*zoom)}if(b.left>0){ctx.fillStyle='#ebc46b';ctx.fillRect(v.x-18*zoom,v.y+3,36*zoom*(1-b.left/(DEFENSE_HP[b.type]?3:8)),4*zoom)}if(DEFENSE_HP[b.type]&&!sel&&b.hp===wallLevel(b).hp)return;let label=(BN[b.type]||b.type)+' · '+(DEFENSE_HP[b.type]?'Lv. '+(b.level||1)+' · '+Math.ceil(b.hp)+' HP':((b.level||1)>1?'Lv. '+b.level+' '+'★'.repeat(b.level-1):sizeOf(b)+'×'+sizeOf(b))),fs=clamp(10*zoom,10,15);ctx.font=`600 ${fs}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';let w=ctx.measureText(label).width+14,h=fs+8,x=v.x-w/2,y=p.y+sizeOf(b)*16*zoom+3;ctx.fillStyle='#211b19ed';ctx.fillRect(x,y,w,h);ctx.strokeStyle=sel?'#eddb8a':'#98743d';ctx.strokeRect(x,y,w,h);ctx.fillStyle='#f7e5b6';ctx.fillText(label,v.x,y+h/2);ctx.textBaseline='alphabetic'}
 const outskirtsSites=[
     {x:13,y:-4,art:'tower',height:94},
     {x:18,y:-5,art:'house',height:53},
@@ -744,7 +755,7 @@ function draw(){ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(W/2,H/2,3
     ctx.restore()}drawMarkers();drawFantasyGround();drawChests();let all=[...outskirtsSites.map(site=>({...site,kind:'outskirts'})),...S.buildings.map(o=>({x:o.x,y:o.y,type:o.type,building:o,kind:'building'})),...S.nodes.map(o=>({...o,kind:'node'})),...S.animals.filter(a=>!a.captured).map(o=>({...o,kind:'animal'})),...S.units.concat(combatEnemies()).map(unit=>({x:unit.x,y:unit.y,kind:'unit',unit}))];all.sort((a,b)=>a.x+a.y+(a.kind==='building'?sizeOf(a)*.6:0)-b.x-b.y-(b.kind==='building'?sizeOf(b)*.6:0));for(let o of all){let p=project(o.x,o.y);if(o.kind==='outskirts')drawOutskirtsSite(o,p);else if(o.kind==='node'){drawNode(o,p);drawResourceStock(o,p)}else if(o.kind==='animal')drawAnimal(o,p);else if(o.kind==='building'){drawBuilding(o.building,p)}else drawUnit(o.unit,p)}drawLightningLinks();drawFantasyMarkers();drawSpellFx();if(box){ctx.strokeStyle='#e6fca1';ctx.fillStyle='#d5ff7720';ctx.fillRect(box.x,box.y,box.w,box.h);ctx.strokeRect(box.x,box.y,box.w,box.h)}mc.fillStyle='#45673c';mc.fillRect(0,0,140,84);for(const n of S.nodes)if(n.left>0){mc.fillStyle=n.type==='wood'?'#234b30':'#c1b589';mc.fillRect(n.x/N*140,n.y/N*84,2,2)}for(const u of S.units){mc.fillStyle=selected.has(u.id)?'#fff5a2':'#f4c367';mc.fillRect(u.x/N*140,u.y/N*84,3,3)}drawRaidMap();for(const site of FANTASY_SITES){
     mc.fillStyle=site.color;mc.fillRect(site.x/N*140-2,site.y/N*84-2,4,4);
 }mc.strokeStyle='#f5df9b';mc.strokeRect(camera.x/N*140-10,camera.y/N*84-7,20,14)}
-function ui(){ updateFantasyPanel(); $('status').dataset.danger=!S.lost&&!S.victory&&(S.enemies.length>0||S.raid<=25);$('status').textContent=S.lost?'Town Hall destroyed · New realm to retry':S.victory?'Kingdom defended! Press Endless Mode to keep playing':`${S.endless?'Endless wave '+S.wave+' · Best '+(S.best||S.wave):'Wave '+S.wave+'/10'} · ${S.enemies.length?raidLane(S.wave).name+' raid · '+S.enemies.length+' enemies':'Next: '+raidLane(S.wave+1).name+' · '+Math.ceil(S.raid)+'s'} · Hall ${Math.ceil(S.buildings.find(b=>b.type==='hall')?.hp??HALL_HP)} HP · Pop. ${S.units.length}+${queuedCount()}/${capacity()}`; $('resources').innerHTML=['gold','wood','stone','food'].map(k=>`<span>${k.toUpperCase()} <b>${Math.floor(S.res[k])}</b></span>`).join('')+(magicTowers()?`<span class="manaRes">MANA <b>${Math.floor(S.fantasy.mana)}/${manaMax()}</b></span>`:'');renderSpellBar();let us=S.units.filter(u=>selected.has(u.id));$('selection').textContent=us.length?`${us.length} selected · ${us.filter(u=>u.type==='villager').length} villagers`:'No unit selected';$('detail').textContent=us.length?(us.length===1&&us[0].type==='villager'?UN[us[0].role]+' · '+(JOB[us[0].role]?'Gather '+JOB[us[0].role].join(' / ')+(us[0].role==='farmer'?' · Click Farm to grow wheat':us[0].role==='miner'?' · Click Gold Quarry to mine gold':''):'Capture goat or cow near a barn'):us.length===1&&us[0].lineage?us[0].lineage.name+' · '+Math.ceil(us[0].hp)+' / '+us[0].max+' HP':us.length===1&&us[0].type==='healer'?'Healer · Automatically heals injured allies nearby. Click ground to move.':'Click ground to move, resource to gather, or enemy to attack.'):'Select a unit, or drag a box around several units.';$('hint').textContent=performance.now()<noticeUntil?notice:(TOUCH_UI?'Tap a building to recruit · tap a unit, then its destination · drag to move the map · pinch to zoom · hold and drag to select many':'Click a building to recruit · click unit then destination · right-drag to pan');$('train').disabled=S.res.food<30||S.units.length>=capacity(); $('raidNow').disabled=!!(S.lost||S.enemies.length);$('raidNow').textContent=S.victory?'Endless Mode':'Call raid';$('build').textContent=placing?'Cancel '+BN[placing]:'Build'; $('buildType').disabled=!!placing;renderRecruit();renderBreeding();questTick();renderQuests();renderMerchant();}
+function ui(){ updateFantasyPanel(); $('status').dataset.danger=!S.lost&&!S.victory&&(S.enemies.length>0||S.raid<=25);$('status').textContent=S.lost?'Town Hall destroyed · New realm to retry':S.victory?'Kingdom defended! Press Endless Mode to keep playing':`${S.endless?'Endless wave '+S.wave+' · Best '+(S.best||S.wave):'Wave '+S.wave+'/10'} · ${S.enemies.length?raidLane(S.wave).name+' raid · '+S.enemies.length+' enemies':'Next: '+raidLane(S.wave+1).name+' · '+Math.ceil(S.raid)+'s'} · Hall ${Math.ceil(S.buildings.find(b=>b.type==='hall')?.hp??HALL_HP)} HP · Pop. ${S.units.length}+${queuedCount()}/${capacity()}`; $('resources').innerHTML=['gold','wood','stone','food'].map(k=>`<span>${k.toUpperCase()} <b>${Math.floor(S.res[k])}</b></span>`).join('')+levelBadge()+(magicTowers()?`<span class="manaRes">MANA <b>${Math.floor(S.fantasy.mana)}/${manaMax()}</b></span>`:'');renderSpellBar();let us=S.units.filter(u=>selected.has(u.id));$('selection').textContent=us.length?`${us.length} selected · ${us.filter(u=>u.type==='villager').length} villagers`:'No unit selected';$('detail').textContent=us.length?(us.length===1&&us[0].type==='villager'?UN[us[0].role]+' · '+(JOB[us[0].role]?'Gather '+JOB[us[0].role].join(' / ')+(us[0].role==='farmer'?' · Click Farm to grow wheat':us[0].role==='miner'?' · Click Gold Quarry to mine gold':''):'Capture goat or cow near a barn'):us.length===1&&us[0].lineage?us[0].lineage.name+' · '+Math.ceil(us[0].hp)+' / '+us[0].max+' HP':us.length===1&&us[0].type==='healer'?'Healer · Automatically heals injured allies nearby. Click ground to move.':'Click ground to move, resource to gather, or enemy to attack.'):'Select a unit, or drag a box around several units.';$('hint').textContent=performance.now()<noticeUntil?notice:(TOUCH_UI?'Tap a building to recruit · tap a unit, then its destination · drag to move the map · pinch to zoom · hold and drag to select many':'Click a building to recruit · click unit then destination · right-drag to pan');$('train').disabled=S.res.food<30||S.units.length>=capacity(); $('raidNow').disabled=!!(S.lost||S.enemies.length);$('raidNow').textContent=S.victory?'Endless Mode':'Call raid';$('build').textContent=placing?'Cancel '+BN[placing]:'Build'; $('buildType').disabled=!!placing;renderRecruit();renderBreeding();questTick();renderQuests();renderMerchant();rankDetail();}
 function choose(ids,add=false){buildingSelected=null;if(!add)selected.clear();ids.forEach(id=>selected.add(id));ui()}
 
 
@@ -802,11 +813,11 @@ const SPELLS=[
 ];
 let castMode=null;const spellFx=[],healZones=[];
 const magicTowers=()=>S.buildings.filter(b=>b.type==='magic'&&!b.left).length;
-function manaMax(){const t=magicTowers();return t?60+40*t+(S.fantasy.relics.stormSpire?30:0):0}
+function manaMax(){const t=magicTowers();return t?Math.round(60+40*magicPower())+(S.fantasy.relics.stormSpire?30:0):0}
 function manaRegen(){
     const t=magicTowers();if(!t)return 0;
     const casters=S.units.filter(u=>u.type==='wizard'||u.type==='priest').length;
-    return (1.2*t+.25*casters)*(S.fantasy.relics.stormSpire?1.5:1);
+    return (1.2*magicPower()+.25*casters)*(S.fantasy.relics.stormSpire?1.5:1);
 }
 const worldRadius=r=>({rx:r*32*zoom*1.414,ry:r*16*zoom*1.414});
 function magicTick(dt){
@@ -980,7 +991,7 @@ function questTick(){
         const q=QUESTS[S.quest],[have,need]=q.p();
         if(have<need)break;
         for(const [k,v] of Object.entries(q.reward))S.res[k]=(S.res[k]||0)+v;
-        last=q;done++;S.quest++;
+        last=q;done++;S.quest++;kingdomXP(25);
     }
     if(done){
         showToast(done>1?done+' quests complete!':'Quest complete!',last.name+' · +'+fmtReward(last.reward));
@@ -1029,7 +1040,7 @@ function openChest(c,u){
     else if(roll<.9)loot={food:Math.round((80+Math.random()*60)*scale)};
     else loot=magicTowers()?{mana:40}:{gold:Math.round(120*scale)};
     for(const [k,v] of Object.entries(loot)){if(k==='mana')F.mana=Math.min(manaMax(),F.mana+v);else S.res[k]+=v}
-    track('chests',1);
+    track('chests',1);kingdomXP(5);
     spellFx.push({type:'loot',x:c.x,y:c.y,text:'+'+fmtReward(loot),at:performance.now()});
     spellFx.push({type:'relic',x:c.x,y:c.y,color:'#ffd36b',at:performance.now()});
     say((u.type==='villager'?UN[u.role]||'Villager':UN[u.type]||'Unit')+' opened a chest · +'+fmtReward(loot));
@@ -1190,6 +1201,7 @@ function drawBreathHit(fx,p,now){
 }
 function drawStatus(u,p,h){
     const now=performance.now(),z=zoom;
+    drawRank(u,p,h);
     if(u.emberBurn?.left>0&&u.hp>0){
         ctx.save();ctx.globalCompositeOperation='lighter';
         for(let i=0;i<5;i++){
@@ -1265,6 +1277,116 @@ function drawWalker(name,h,walking,phase){
     }
     return true;
 }
+
+// ---- Leveling: kingdom level, building upgrades, unit ranks ----
+const MAX_LEVEL=5;
+const RANKS=[{name:'Recruit',xp:0},{name:'Veteran',xp:60},{name:'Elite',xp:170},{name:'Hero',xp:340},{name:'Legend',xp:580}];
+const lvlMul=(b,step)=>1+step*(((b&&b.level)||1)-1);
+const hallLevel=()=>S.buildings.find(b=>b.type==='hall')?.level||1;
+const hallMax=()=>Math.round(HALL_HP*(1+.25*(hallLevel()-1)));
+const magicPower=()=>S.buildings.filter(b=>b.type==='magic'&&!b.left).reduce((n,b)=>n+lvlMul(b,.25),0);
+function gatherBonus(type){
+    const src=type==='wood'?['lumber']:type==='food'?['farm']:['quarry'];
+    const best=Math.max(1,...S.buildings.filter(b=>src.includes(b.type)&&!b.left).map(b=>b.level||1));
+    return 1+.15*(best-1);
+}
+const kingdomNeed=L=>Math.round(80*Math.pow(L,1.5));
+function kingdomXP(n){
+    if(!n||S.lost)return;
+    S.kxp=(S.kxp||0)+n;S.klevel=S.klevel||1;let ups=0;
+    while(S.kxp>=kingdomNeed(S.klevel)){
+        S.kxp-=kingdomNeed(S.klevel);S.klevel++;ups++;
+        const L=S.klevel,reward={gold:50*L,wood:40*L,stone:40*L,food:40*L};
+        for(const [k,v] of Object.entries(reward))S.res[k]+=v;
+        showToast('Kingdom Level '+L+'!','+'+fmtReward(reward)+(L%2===0?' · Town Hall can now reach level '+Math.min(MAX_LEVEL,L/2+1):''));
+    }
+    if(ups)save();
+}
+function levelBadge(){
+    const L=S.klevel||1,pct=Math.min(100,(S.kxp||0)/kingdomNeed(L)*100);
+    return `<span class="lvlRes" title="Kingdom Level">Lv. <b>${L}</b><i style="--p:${pct.toFixed(0)}%"></i></span>`;
+}
+const rankOf=u=>{let r=0;for(let i=0;i<RANKS.length;i++)if((u.xp||0)>=RANKS[i].xp)r=i;return r};
+function combatXP(u,v,amount,killed){
+    if(killed)kingdomXP(Math.max(1,Math.round(v.max/20)));
+    if(!u||u.enemy||!S.units.includes(u)||u.type==='villager')return;
+    u.xp=(u.xp||0)+amount*.35+(killed?v.max*.25:0);
+    const r=rankOf(u);
+    if(r>(u.rank||0)){
+        const before=u.max;u.rank=r;stats(u);u.hp=Math.min(u.max,u.hp+(u.max-before)+u.max*.25);
+        spellFx.push({type:'relic',x:u.x,y:u.y,color:'#ffd36b',at:performance.now()});
+        say((UN[u.type]||'Unit')+' promoted to '+RANKS[r].name+'!');
+    }
+}
+function drawRank(u,p,h){
+    if(u.enemy||!u.rank)return;
+    const z=zoom,s='★'.repeat(u.rank);
+    ctx.save();ctx.font=`bold ${Math.max(9,9*z)}px sans-serif`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#2a1a0c';
+    ctx.fillStyle=u.rank>=4?'#ffb84a':'#ffe08a';const y=p.y-h-(selected.has(u.id)||u.hp<u.max?15:6)*z;
+    ctx.strokeText(s,p.x,y);ctx.fillText(s,p.x,y);ctx.restore();
+}
+function rankDetail(){
+    const us=S.units.filter(u=>selected.has(u.id));
+    if(us.length!==1||us[0].type==='villager')return;
+    const u=us[0],r=rankOf(u),next=RANKS[r+1];
+    $('detail').textContent+=' · Rank: '+RANKS[r].name+(next?' · '+Math.floor(u.xp||0)+'/'+next.xp+' XP':' · max rank');
+}
+const UPG_EFFECT={
+    hall:'Hall HP +25% · other buildings can reach this level',house:'+2 population',
+    farm:'Harvest +25% · food gathering +15%',goldmine:'Harvest +25%',lumber:'Wood gathering +15% · faster training',
+    quarry:'Stone and gold gathering +15% · faster training',tower:'Damage +25% · longer range',clinic:'Healing +30% · faster training',
+    magic:'Mana +25% · faster training'
+};
+const upgradeEffect=t=>UPG_EFFECT[t]||'Training 10% faster · from level 3 new soldiers start as Veterans';
+const HALL_UPG={wood:200,stone:200,gold:150};
+function upgradeCost(b){
+    const L=b.level||1,base=b.type==='hall'?HALL_UPG:COST[b.type]||{wood:80,stone:60};
+    return Object.fromEntries(Object.entries(base).map(([k,v])=>[k,Math.round(v*(b.type==='hall'?L:.8*L))]));
+}
+const upgradeTime=(b,L)=>instantDevelopment?.01:(b.type==='hall'?20:12)*L;
+function upgradeBlock(b){
+    const L=b.level||1;
+    if(DEFENSE_HP[b.type])return null;
+    if(L>=MAX_LEVEL)return'Max level';
+    if(b.left>0)return'Under construction';
+    if(b.upgrading>0)return'Upgrading';
+    if(b.type==='hall'){const need=2*L;if((S.klevel||1)<need)return'Requires Kingdom Level '+need}
+    else if(L>=hallLevel())return'Upgrade the Town Hall first';
+    return null;
+}
+function canUpgrade(b){const c=upgradeCost(b);return !S.lost&&!upgradeBlock(b)&&Object.entries(c).every(([k,v])=>S.res[k]>=v)}
+const upgKey=b=>[b.level||1,Math.ceil(b.upgrading||0),canUpgrade(b),S.klevel||1].join(':');
+function startUpgrade(b){
+    if(!canUpgrade(b)){say(upgradeBlock(b)||'Not enough resources');return}
+    for(const [k,v] of Object.entries(upgradeCost(b)))S.res[k]-=v;
+    b.upgrading=upgradeTime(b,b.level||1);say((BN[b.type]||b.type)+' · Upgrading');renderKey='';save();ui();
+}
+function finishUpgrade(b){
+    b.upgrading=0;b.level=(b.level||1)+1;
+    if(b.type==='hall')b.hp=Math.min(hallMax(),(b.hp||0)+HALL_HP*.25);
+    kingdomXP(15*b.level);
+    spellFx.push({type:'relic',x:b.x,y:b.y,color:'#7fe3ff',at:performance.now()});
+    say((BN[b.type]||b.type)+' upgraded to level '+b.level+'!');renderKey='';save();
+}
+function renderUpgradeBox(){
+    const el=$('recruitPanel'),b=buildingSelected;
+    if(el.hidden||!b||DEFENSE_HP[b.type])return;
+    let box=el.querySelector('.upg');
+    if(!box){box=document.createElement('div');box.className='upg';const h3=el.querySelector('h3');if(h3)h3.before(box);else el.append(box)}
+    const L=b.level||1,block=upgradeBlock(b),cost=upgradeCost(b);
+    let html=`<h3>LEVEL ${L}/${MAX_LEVEL} ${'★'.repeat(L-1)}</h3>`;
+    if(b.upgrading>0){const tot=upgradeTime(b,L);html+=`<small>Upgrading · ${Math.ceil(b.upgrading)}s</small><progress max="${tot}" value="${tot-b.upgrading}"></progress>`}
+    else if(L>=MAX_LEVEL)html+=`<small>Max level</small>`;
+    else html+=`<small>Next level: ${upgradeEffect(b.type)}</small>`+(block&&block!=='Under construction'?`<small class="ublock">${block}</small>`:'')
+        +`<button data-upg ${canUpgrade(b)?'':'disabled'}>Upgrade · ${fmtReward(cost)} · ${Math.round(upgradeTime(b,L))}s</button>`;
+    setHTML(box,html);
+}
+{
+    const panel=$('recruitPanel');
+    const act=e=>{const t=e.target.closest('[data-upg]');if(!t||t.disabled)return;if(e.type==='pointerdown'&&e.button!==0)return;if(e.type==='click'&&e.detail!==0)return;startUpgrade(buildingSelected)};
+    panel.addEventListener('pointerdown',act);panel.addEventListener('click',act);
+    const rr=renderRecruit;renderRecruit=function(){rr();renderUpgradeBox()};
+}
 function formationSlot(p,i,n){
     // square-ish block centred on the click, 0.6 tiles apart
     if(n<2)return{x:p.x,y:p.y};
@@ -1294,11 +1416,11 @@ function click(x,y,shift,alt=false){let p=unproject(x,y);if(castMode){castSpell(
 if(b.type==='sanctum')openBreeding(b);
 ui();return}buildingSelected=null;if(selected.size){let n=S.nodes.find(n=>dist(n,p)<.9)||S.nodes.find(n=>{let a=project(n.x,n.y);return Math.abs(a.x-x)<13*zoom&&y>a.y-30*zoom&&y<a.y+5*zoom});order(n||p,n);}else choose([])}
 cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{if(castMode&&e.button===2){castMode=null;say('Spell cancelled');renderSpellBar();return}cv.setPointerCapture(e.pointerId);drag={x:e.offsetX,y:e.offsetY,button:e.button,cx:camera.x,cy:camera.y,shift:e.shiftKey,wallStart:e.button===0&&placing==='wall'?candidate(unproject(e.offsetX,e.offsetY)):null};};cv.onpointermove=e=>{preview=unproject(e.offsetX,e.offsetY);if(!drag)return;let dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(drag.button===2||drag.button===1){camGoal=null;camera.x=clamp(drag.cx-(dx/(32*zoom)+dy/(16*zoom))/2,0,N);camera.y=clamp(drag.cy-(-dx/(32*zoom)+dy/(16*zoom))/2,0,N)}else if(!placing&&!editingBase&&Math.hypot(dx,dy)>7)box={x:drag.x,y:drag.y,w:dx,h:dy};};cv.onpointerup=e=>{if(!drag)return;if(placing==='wall'&&drag.wallStart){const p=unproject(e.offsetX,e.offsetY);buildAt(p,wallRow(drag.wallStart,candidate(p)))}else if(box){let x1=Math.min(box.x,box.x+box.w),x2=Math.max(box.x,box.x+box.w),y1=Math.min(box.y,box.y+box.h),y2=Math.max(box.y,box.y+box.h);choose(S.units.filter(u=>{let p=project(u.x,u.y);return p.x>=x1&&p.x<=x2&&p.y>=y1&&p.y<=y2}).map(u=>u.id),drag.shift)}else if(drag.button===0)click(e.offsetX,e.offsetY,e.shiftKey,e.altKey);drag=null;box=null};cv.onpointercancel=()=>{drag=null;box=null};cv.onwheel=e=>{e.preventDefault();zoomTo((zoomGoal??zoom)*(e.deltaY<0?1.12:.89),e.offsetX,e.offsetY)};$('plus').onclick=()=>zoomTo((zoomGoal??zoom)+.2);$('minus').onclick=()=>zoomTo((zoomGoal??zoom)-.2);$('home').onclick=()=>{camGoal={x:16,y:16};zoomTo(1.35)};mini.onclick=e=>{let r=mini.getBoundingClientRect();camGoal={x:clamp((e.clientX-r.left)/r.width*N,0,N),y:clamp((e.clientY-r.top)/r.height*N,0,N)}};$('workers').onclick=()=>choose(S.units.filter(u=>u.type==='villager').map(u=>u.id));$('army').onclick=()=>choose(S.units.filter(u=>u.type!=='villager').map(u=>u.id));$('stop').onclick=()=>S.units.filter(u=>selected.has(u.id)).forEach(u=>{u.target=null;u.job=null;u.attack=null;u.capture=null;u.production=null;u.work=0});$('train').onclick=null;$('save').onclick=()=>say(save()?'Realm saved':'Save failed');$('reset').onclick=()=>{if(confirm('Start a new Emberhold campaign? This resets your current realm.')){S=fresh();S.buildings=initialBuildings();init();toggleBaseEditor(false);selected.clear();save();ui()}};
-$('build').onclick=()=>{if(editingBase)toggleBaseEditor(false);if(placing){placing=null;say('Construction cancelled')}else{buildingSelected=null;placing=$('buildType').value;say(placing==='wall'?'Click one tile or drag a straight wall row': 'Place '+BN[placing]+' · '+FOOT[placing]+'×'+FOOT[placing]+' tiles')}ui()}; let last=performance.now(),elapsed=0;function frame(now){let elapsedSeconds=Math.max(0,(now-last)/1000),dt=Math.min(.05,elapsedSeconds);last=now;easeCamera(dt);simulate(dt);if(!S.lost){magicTick(dt);contentTick(dt)}livestockTick(dt);for(const u of S.units){if(u.target){if(moveUnit(u,u.target,dt,u.type==='villager'?2.2:2.8))u.target=null}else if(u.job){let n=S.nodes.find(n=>n.x===u.job.x&&n.y===u.job.y);if(!n||!canGather(u,n)){u.job=null;u.work=0}else if(n.left>0){u.work=(u.work||0)+dt;if(u.work>=1){u.work-=1;let amount=Math.min(3,n.left);n.left-=amount;S.res[n.type]+=amount;track('gather_'+n.type,amount);if(n.left<=0)removeDepletedResource(n)}}}}separateUnits(dt);draw();elapsed+=dt;if(elapsed>.25){elapsed=0;ui()}requestAnimationFrame(frame)}
+$('build').onclick=()=>{if(editingBase)toggleBaseEditor(false);if(placing){placing=null;say('Construction cancelled')}else{buildingSelected=null;placing=$('buildType').value;say(placing==='wall'?'Click one tile or drag a straight wall row': 'Place '+BN[placing]+' · '+FOOT[placing]+'×'+FOOT[placing]+' tiles')}ui()}; let last=performance.now(),elapsed=0;function frame(now){let elapsedSeconds=Math.max(0,(now-last)/1000),dt=Math.min(.05,elapsedSeconds);last=now;easeCamera(dt);simulate(dt);if(!S.lost){magicTick(dt);contentTick(dt)}livestockTick(dt);for(const u of S.units){if(u.target){if(moveUnit(u,u.target,dt,u.type==='villager'?2.2:2.8))u.target=null}else if(u.job){let n=S.nodes.find(n=>n.x===u.job.x&&n.y===u.job.y);if(!n||!canGather(u,n)){u.job=null;u.work=0}else if(n.left>0){u.work=(u.work||0)+dt;if(u.work>=1){u.work-=1;let amount=Math.min(3*gatherBonus(n.type),n.left);n.left-=amount;S.res[n.type]+=amount;track('gather_'+n.type,amount);if(n.left<=0)removeDepletedResource(n)}}}}separateUnits(dt);draw();elapsed+=dt;if(elapsed>.25){elapsed=0;ui()}requestAnimationFrame(frame)}
 const ST={raiderArcher:[85,16,5],siege:[210,23,1.4],warlord:[620,42,2.1],healer:[85,0,0],villager:[55,5,1],sword:[110,18,1.2],spear:[100,22,1.5],archer:[75,15,4.3],knight:[180,30,1.3],wizard:[90,32,4.5],priest:[90,14,3],guard:[220,32,1.5],paladin:[260,42,1.4],king:[280,48,1.5],queen:[180,35,4],commander:[230,40,1.5],valkyrie:[200,34,1.5],samurai:[170,32,1.2],ember:[380,60,3.2],frost:[420,56,4],storm:[350,70,4],goblin:[55,9,1.2],orc:[120,16,1.2],skeleton:[80,13,1.2],darkknight:[180,24,1.3],cultist:[95,20,3.5]};
 const prices={valkyrie:[90,170],samurai:[90,170],sword:[25,30],spear:[30,40],archer:[35,45],knight:[60,100],wizard:[50,120],priest:[40,85],guard:[80,150],paladin:[100,200],king:[120,280],queen:[100,260],commander:[90,180],ember:[150,350],frost:[180,420],storm:[200,500]};
-function capacity(){return 10+S.buildings.filter(b=>b.type==='house'&&!b.left).length*6}
-function stats(u){let a=u.lineage?.stats||ST[u.type]||ST.villager;if(u.guardian)a=[a[0]*2,Math.round(a[1]*1.2),a[2]];if(u.scale)a=[Math.round(a[0]*u.scale),Math.round(a[1]*(1+(u.scale-1)/2)),a[2]];u.max=a[0];if(!Number.isFinite(u.hp))u.hp=u.max;u.cd=u.cd||0;return a}
+function capacity(){return 10+S.buildings.filter(b=>b.type==='house'&&!b.left).reduce((n,b)=>n+6+2*((b.level||1)-1),0)}
+function stats(u){let a=u.lineage?.stats||ST[u.type]||ST.villager;if(u.guardian)a=[a[0]*2,Math.round(a[1]*1.2),a[2]];if(u.scale)a=[Math.round(a[0]*u.scale),Math.round(a[1]*(1+(u.scale-1)/2)),a[2]];if(u.rank)a=[Math.round(a[0]*(1+.12*u.rank)),Math.round(a[1]*(1+.12*u.rank)),a[2]];u.max=a[0];if(!Number.isFinite(u.hp))u.hp=u.max;u.cd=u.cd||0;return a}
 function init(){
 initFantasy();
 defenseRevision++;
@@ -1327,7 +1449,7 @@ for(const u of S.units){
     const site=S.buildings.find(b=>productionAt(u,b));
     if(site)u.target={x:site.x,y:site.y};
 }}
-function hit(u,v,amount){v.hp-=amount;v.flash=.6;v.damage=amount}
+function hit(u,v,amount){const was=v.hp;v.hp-=amount;v.flash=.6;v.damage=amount;if(v.enemy&&was>0)combatXP(u,v,amount,v.hp<=0)}
 const FINAL_WAVE=10;
 const RAID_LANES=[
     {x:15,y:2,name:'North'}, {x:29,y:15,name:'East'},
@@ -1616,10 +1738,11 @@ function simulate(dt){
     trainTick(dt);
     for(const b of S.buildings){
         if(b.left>0)b.left=Math.max(0,b.left-dt);
+        if(b.upgrading>0){b.upgrading-=dt;if(b.upgrading<=0)finishUpgrade(b)}
         if(b.type==='tower'&&!b.left){
             b.cd=(b.cd||0)-dt;
-            const enemy=S.enemies.find(e=>e.hp>0&&dist(b,e)<4&&!lineDefense(b,e));
-            if(enemy&&b.cd<=0){hit(b,enemy,24);if(b.frostRune)enemy.frostSlow=Math.max(enemy.frostSlow||0,2);b.cd=1;}
+            const enemy=S.enemies.find(e=>e.hp>0&&dist(b,e)<4+.3*((b.level||1)-1)&&!lineDefense(b,e));
+            if(enemy&&b.cd<=0){hit(b,enemy,Math.round(24*lvlMul(b,.25)));if(b.frostRune)enemy.frostSlow=Math.max(enemy.frostSlow||0,2);b.cd=1;}
         }
     }
     productionTick(dt);
@@ -1677,6 +1800,7 @@ function simulate(dt){
         S.victory=S.wave===FINAL_WAVE&&!S.endless;
         if(S.endless)S.best=Math.max(S.best||0,S.wave);
         S.raid=70;
+        kingdomXP(30+S.wave*10);
         if(S.wins%3===0&&!S.merchant)openMerchant();
         say(S.victory?'Victory! Ash Warlord defeated and Town Hall defended.':'Wave '+S.wave+' defeated · Gold and food awarded.');
         save();
@@ -1705,8 +1829,8 @@ function productionTick(dt){
         b.cycle=(b.cycle||0)+dt;
         if(b.cycle>=recipe.time){
             b.cycle-=recipe.time;
-            S.res[recipe.resource]+=recipe.yield;track('harvest',1);
-            say('+'+recipe.yield+' '+recipe.resource+' · '+BN[b.type]);
+            const yld=Math.round(recipe.yield*lvlMul(b,.25));S.res[recipe.resource]+=yld;track('harvest',1);
+            say('+'+yld+' '+recipe.resource+' · '+BN[b.type]);
         }
     }
 }
@@ -1812,7 +1936,7 @@ function healingTick(dt){
     const clinics=S.buildings.filter(b=>b.type==='clinic'&&!b.left);
     for(const u of S.units){
         u.healed=Math.max(0,(u.healed||0)-dt);
-        if(u.hp<u.max&&clinics.some(b=>dist(b,u)<=CLINIC_RANGE))heal(u,12*dt);
+        {const c=u.hp<u.max&&clinics.find(b=>dist(b,u)<=CLINIC_RANGE);if(c)heal(u,12*lvlMul(c,.3)*dt);}
     }
     for(const healer of S.units){
         if(healer.type!=='healer'||healer.cd>0)continue;
@@ -1838,9 +1962,9 @@ function buildingHeight(t){return t==='hall'?144:t==='academy'?82:t==='sanctum'?
 function queuedCount(){return S.buildings.reduce((n,b)=>n+(b.queue||[]).length,0)}
 function uniqueTaken(t){return ['king','queen'].includes(t)&&(S.units.some(u=>u.type===t)||S.buildings.some(b=>(b.queue||[]).some(q=>q.type===t)))}
 function canRecruit(b,t){let c=RPRICE[t];return !S.lost&&!b.left&&RECRUIT[b.type]?.includes(t)&&c&&S.res.food>=c[0]&&S.res.gold>=c[1]&&S.units.length+queuedCount()<capacity()&&(b.queue||[]).length<5&&!uniqueTaken(t)}
-function recruitFrom(b,t){if(!canRecruit(b,t)){say('Recruitment unavailable');return}let c=RPRICE[t];S.res.food-=c[0];S.res.gold-=c[1];(b.queue||=[]).push({type:t,left:instantDevelopment?0:TIME[t],total:TIME[t]});say(UN[t]+' training started');save();ui()}
-function trainTick(dt){for(const b of S.buildings){if(b.left>0||!b.queue?.length)continue;let q=b.queue[0];q.left=Math.max(0,q.left-dt);if(q.left>0||S.units.length>=capacity())continue;let t=q.type,worker=WORKERS.includes(t),p=null;for(let r=1.6;r<5&&!p;r+=.7){for(let i=0;i<12;i++){let a=i*Math.PI/6,x=clamp(b.x+Math.cos(a)*r,1,N-2),y=clamp(b.y+Math.sin(a)*r,1,N-2);if(!S.buildings.some(v=>inside(v,{x,y},.35))&&!S.units.some(v=>dist(v,{x,y})<.65)&&!S.nodes.some(v=>v.left>0&&dist(v,{x,y})<.6)){p={x,y};break}}}if(!p)continue;let u={id:S.next++,type:worker?'villager':t,...p};if(worker)u.role=t;stats(u);S.units.push(u);b.queue.shift();say(UN[t]+' ready!');save()}}
-let renderKey='';function renderRecruit(){let el=$('recruitPanel'),b=buildingSelected;if(!b||!S.buildings.includes(b)){el.hidden=true;renderKey='';return}el.hidden=false;if(b.type==='wall'){renderWallUpgrade(el,b);return}let types=RECRUIT[b.type]||[],q=b.queue||[],key=JSON.stringify([b.x,b.y,b.type,Math.ceil(b.left||0),types.map(t=>canRecruit(b,t)),q.map(x=>[x.type,Math.ceil(x.left)]),S.units.length,queuedCount(),capacity(),Math.ceil(b.hp??600),b.livestock||[],Math.floor(b.cycle||0),S.units.some(u=>productionAt(u,b))]);if(key===renderKey)return;renderKey=key;let info=b.left>0?'Under construction · '+Math.ceil(b.left)+'s remaining':DEFENSE_HP[b.type]?`${Math.ceil(b.hp)} / ${DEFENSE_HP[b.type]} HP · Blocks units and enemy attacks.`:PRODUCTION[b.type]?`${PRODUCTION[b.type].name} · ${S.units.some(u=>productionAt(u,b))?PRODUCTION[b.type].verb+' '+Math.floor(b.cycle||0)+' / '+PRODUCTION[b.type].time+'s':'Select a '+UN[PRODUCTION[b.type].role]+' and click this building to assign'} · +${PRODUCTION[b.type].yield} ${PRODUCTION[b.type].resource} per cycle`:b.type==='hall'?`${Math.ceil(b.hp)} / ${HALL_HP} HP · Defend the Town Hall through Wave 10.`:b.type==='barn'?`Livestock ${(b.livestock||[]).length}/6 · ${(b.livestock||[]).filter(t=>t==='goat').length} goats · ${(b.livestock||[]).filter(t=>t==='cow').length} cows · produces food automatically.`:b.type==='clinic'?'Restores 12 HP per second to allies within 3 tiles. Recruit Healers here.':b.type==='tower'?'Automatically attacks nearby enemies.':b.type==='house'?'Adds 6 population capacity.': 'Recruit units from this building.';el.innerHTML=`<div class="rhead">${ART[b.type]?`<img src="${ART[b.type]}" alt="">`: ''}<div><strong>${BN[b.type]||b.type}</strong><div class="rsub">Footprint: ${sizeOf(b)} × ${sizeOf(b)} tiles</div><div class="rsub">${info}</div></div><button data-close>×</button></div><div class="rsub">Population ${S.units.length} + ${queuedCount()} queued / ${capacity()}</div>${types.length?'<h3>RECRUIT UNITS</h3>':''}${types.map(t=>{let c=RPRICE[t];return `<div class="runit"><img src="${ART[t]}"><div><b>${UN[t]}</b><small>${c[0]} Food · ${c[1]} Gold · ${TIME[t]}s</small>${t==='healer'?'<small>Restores 20 HP to one nearby ally every 1.6s · range 3.5 tiles</small>':''}${UNIT_NOTE[t]?'<small>'+UNIT_NOTE[t]+'</small>':''}</div><button data-unit="${t}" ${canRecruit(b,t)?'':'disabled'}>Recruit</button></div>`}).join('')}${types.length?'<h3>TRAINING QUEUE · '+q.length+'/5</h3>':''}${q.map((v,i)=>`<div class="rq">${UN[v.type]} · ${i?'Waiting':Math.ceil(v.left)+'s'}${i?'':`<progress max="${v.total}" value="${v.total-v.left}"></progress>`}</div>`).join('')}${types.length&&!q.length?'<div class="rsub">No units in training.</div>':''}`}
+function recruitFrom(b,t){if(!canRecruit(b,t)){say('Recruitment unavailable');return}let c=RPRICE[t];S.res.food-=c[0];S.res.gold-=c[1];const tt=Math.round(TIME[t]*(1-.1*((b.level||1)-1)));(b.queue||=[]).push({type:t,left:instantDevelopment?0:tt,total:tt});say(UN[t]+' training started');save();ui()}
+function trainTick(dt){for(const b of S.buildings){if(b.left>0||!b.queue?.length)continue;let q=b.queue[0];q.left=Math.max(0,q.left-dt);if(q.left>0||S.units.length>=capacity())continue;let t=q.type,worker=WORKERS.includes(t),p=null;for(let r=1.6;r<5&&!p;r+=.7){for(let i=0;i<12;i++){let a=i*Math.PI/6,x=clamp(b.x+Math.cos(a)*r,1,N-2),y=clamp(b.y+Math.sin(a)*r,1,N-2);if(!S.buildings.some(v=>inside(v,{x,y},.35))&&!S.units.some(v=>dist(v,{x,y})<.65)&&!S.nodes.some(v=>v.left>0&&dist(v,{x,y})<.6)){p={x,y};break}}}if(!p)continue;let u={id:S.next++,type:worker?'villager':t,...p};if(worker)u.role=t;else{u.rank=Math.floor(((b.level||1)-1)/2);u.xp=RANKS[u.rank].xp}stats(u);S.units.push(u);b.queue.shift();say(UN[t]+' ready!');save()}}
+let renderKey='';function renderRecruit(){let el=$('recruitPanel'),b=buildingSelected;if(!b||!S.buildings.includes(b)){el.hidden=true;renderKey='';return}el.hidden=false;if(b.type==='wall'){renderWallUpgrade(el,b);return}let types=RECRUIT[b.type]||[],q=b.queue||[],key=JSON.stringify([b.x,b.y,b.type,Math.ceil(b.left||0),types.map(t=>canRecruit(b,t)),q.map(x=>[x.type,Math.ceil(x.left)]),S.units.length,queuedCount(),capacity(),Math.ceil(b.hp??600),upgKey(b),b.livestock||[],Math.floor(b.cycle||0),S.units.some(u=>productionAt(u,b))]);if(key===renderKey)return;renderKey=key;let info=b.left>0?'Under construction · '+Math.ceil(b.left)+'s remaining':DEFENSE_HP[b.type]?`${Math.ceil(b.hp)} / ${DEFENSE_HP[b.type]} HP · Blocks units and enemy attacks.`:PRODUCTION[b.type]?`${PRODUCTION[b.type].name} · ${S.units.some(u=>productionAt(u,b))?PRODUCTION[b.type].verb+' '+Math.floor(b.cycle||0)+' / '+PRODUCTION[b.type].time+'s':'Select a '+UN[PRODUCTION[b.type].role]+' and click this building to assign'} · +${Math.round(PRODUCTION[b.type].yield*lvlMul(b,.25))} ${PRODUCTION[b.type].resource} per cycle`:b.type==='hall'?`${Math.ceil(b.hp)} / ${hallMax()} HP · Defend the Town Hall through Wave 10.`:b.type==='barn'?`Livestock ${(b.livestock||[]).length}/6 · ${(b.livestock||[]).filter(t=>t==='goat').length} goats · ${(b.livestock||[]).filter(t=>t==='cow').length} cows · produces food automatically.`:b.type==='clinic'?'Restores 12 HP per second to allies within 3 tiles. Recruit Healers here.':b.type==='tower'?'Automatically attacks nearby enemies.':b.type==='house'?'Adds 6 population capacity.': 'Recruit units from this building.';el.innerHTML=`<div class="rhead">${ART[b.type]?`<img src="${ART[b.type]}" alt="">`: ''}<div><strong>${BN[b.type]||b.type}</strong><div class="rsub">Footprint: ${sizeOf(b)} × ${sizeOf(b)} tiles</div><div class="rsub">${info}</div></div><button data-close>×</button></div><div class="rsub">Population ${S.units.length} + ${queuedCount()} queued / ${capacity()}</div>${types.length?'<h3>RECRUIT UNITS</h3>':''}${types.map(t=>{let c=RPRICE[t];return `<div class="runit"><img src="${ART[t]}"><div><b>${UN[t]}</b><small>${c[0]} Food · ${c[1]} Gold · ${TIME[t]}s</small>${t==='healer'?'<small>Restores 20 HP to one nearby ally every 1.6s · range 3.5 tiles</small>':''}${UNIT_NOTE[t]?'<small>'+UNIT_NOTE[t]+'</small>':''}</div><button data-unit="${t}" ${canRecruit(b,t)?'':'disabled'}>Recruit</button></div>`}).join('')}${types.length?'<h3>TRAINING QUEUE · '+q.length+'/5</h3>':''}${q.map((v,i)=>`<div class="rq">${UN[v.type]} · ${i?'Waiting':Math.ceil(v.left)+'s'}${i?'':`<progress max="${v.total}" value="${v.total-v.left}"></progress>`}</div>`).join('')}${types.length&&!q.length?'<div class="rsub">No units in training.</div>':''}`}
 $('recruitPanel').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;if(btn.hasAttribute('data-close')){buildingSelected=null;ui()}else if(btn.dataset.unit&&buildingSelected)recruitFrom(buildingSelected,btn.dataset.unit)};
 const JOB={farmer:['food'],lumberjack:['wood'],miner:['stone','gold']};
 function canGather(u,n){return u.type==='villager'&&!!JOB[u.role]?.includes(n.type)}
@@ -1883,7 +2007,7 @@ function updateFantasySites(dt){
         const state=S.fantasy.sites[site.key];
         if(!state.cleared&&state.guard.hp<=0){
             state.cleared=true;
-            S.fantasy.relics[site.key]=true;
+            S.fantasy.relics[site.key]=true;kingdomXP(60);
             if(site.key==='frostRuins')S.fantasy.frostRune=true;
             S.res.gold+=60;S.fantasy.mana=Math.min(manaMax(),S.fantasy.mana+25);
             spellFx.push({type:'relic',x:site.x,y:site.y,color:site.color,at:performance.now()});
