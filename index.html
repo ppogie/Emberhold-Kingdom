@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#412427"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emberhold"><title>Emberhold Kingdom — RTS</title><style>*{box-sizing:border-box}body{margin:0;background:#161c16;color:#f3e4bd;font:15px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header,footer{display:flex;align-items:center;gap:16px;padding:12px 18px;background:linear-gradient(120deg,#292e23,#191d17);border-bottom:1px solid #89703e}header{justify-content:space-between}header strong{display:block;font: bold 23px Georgia}small{letter-spacing:3px;color:#cfaa5c}a{color:#e1c078}#resources{display:flex;gap:12px;flex-wrap:wrap}#resources span{padding:6px 10px;border:1px solid #655638;border-radius:6px}main{position:relative;flex:1;min-height:0}#map{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}#hint,#camera{position:absolute;top:12px;background:#19251de8;border:1px solid #a58a52;border-radius:6px;padding:8px}#hint{left:12px;max-width:65%}#camera{right:12px;display:flex;gap:5px}button{background:#d8b365;color:#272011;border:1px solid #a68a4e;padding:9px 12px;border-radius:5px;font-weight:650;cursor:pointer}button:hover{background:#f4d58a}footer{border-top:1px solid #89703e;border-bottom:0;min-height:108px}footer section{flex:1;min-width:150px}footer p{margin:5px 0;color:#b8b7a5;font-size:13px}nav{display:flex;flex-wrap:wrap;gap:6px;max-width:50%}#mini{border:1px solid #9f8450;cursor:pointer}@media(max-width:700px){header,footer{padding:7px;gap:7px;flex-wrap:wrap}header strong{font-size:17px}#resources{gap:4px;font-size:12px}#resources span{padding:3px}footer nav{max-width:100%}footer button{padding:6px;font-size:12px}#mini{width:95px;height:auto}#hint{font-size:11px}#camera button{padding:5px}}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#412427"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emberhold"><title>Emberhold Kingdom — RTS</title><style>*{box-sizing:border-box}body{margin:0;background:#161c16;color:#f3e4bd;font:15px system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header,footer{display:flex;align-items:center;gap:16px;padding:12px 18px;background:linear-gradient(120deg,#292e23,#191d17);border-bottom:1px solid #89703e}header{justify-content:space-between}header strong{display:block;font: bold 23px Georgia}small{letter-spacing:3px;color:#cfaa5c}a{color:#e1c078}#resources{display:flex;gap:12px;flex-wrap:wrap}#resources span{padding:6px 10px;border:1px solid #655638;border-radius:6px}main{position:relative;flex:1;min-height:0}#map{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;background:radial-gradient(circle at 50% 50%,#687f42,#263b25 75%)}#hint,#camera{position:absolute;top:12px;background:#19251de8;border:1px solid #a58a52;border-radius:6px;padding:8px}#hint{left:12px;max-width:65%}#camera{right:12px;display:flex;gap:5px}button{background:#d8b365;color:#272011;border:1px solid #a68a4e;padding:9px 12px;border-radius:5px;font-weight:650;cursor:pointer}button:hover{background:#f4d58a}footer{border-top:1px solid #89703e;border-bottom:0;min-height:108px}footer section{flex:1;min-width:150px}footer p{margin:5px 0;color:#b8b7a5;font-size:13px}nav{display:flex;flex-wrap:wrap;gap:6px;max-width:50%}#mini{border:1px solid #9f8450;cursor:pointer}@media(max-width:700px){header,footer{padding:7px;gap:7px;flex-wrap:wrap}header strong{font-size:17px}#resources{gap:4px;font-size:12px}#resources span{padding:3px}footer nav{max-width:100%}footer button{padding:6px;font-size:12px}#mini{width:95px;height:auto}#hint{font-size:11px}#camera button{padding:5px}}
 
 select{background:#272e22;color:#f4d58a;border:1px solid #a68a4e;border-radius:5px;padding:8px;max-width:180px}nav{max-width:65%}button:disabled{opacity:.45;cursor:not-allowed}
 
@@ -534,7 +534,7 @@ function migratePlots(){if(S.footprintVersion===1)return;let old=S.buildings,don
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function say(t){notice=t;noticeUntil=performance.now()+3500;}
-function resize(){let r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(cv);resize();
+function resize(){let r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(matchMedia('(pointer:coarse)').matches?1.5:2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(cv);resize();
 function project(x,y){return{x:W/2+(x-y-camera.x+camera.y)*32*zoom,y:H/2+(x+y-camera.x-camera.y)*16*zoom}}
 function unproject(x,y){let a=(x-W/2)/(32*zoom),b=(y-H/2)/(16*zoom);return{x:camera.x+(a+b)/2,y:camera.y+(b-a)/2}}
 function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
@@ -699,7 +699,6 @@ if(DRAGON_GLOW[kind]){
     ctx.scale(unitFacing(u),1+(walking?.015:.024)*Math.sin(phase));
     if(u.flash>.38)ctx.filter='brightness(1.9) saturate(.6)';
     else if(u.stun>0&&u.stunKind==='stone')ctx.filter='grayscale(1) brightness(1.15) contrast(1.1)';
-    else if(u.mutant)ctx.filter='saturate(1.25) brightness(1.08)';
     else if(u.frostSlow>0)ctx.filter='saturate(.3) brightness(1.2) sepia(.25) hue-rotate(165deg)';
     const art=u.lineage?.dragonborn?'dragonborn-'+u.lineage.element:kind;
     if(!drawWalker(art,h,walking,phase)&&art!==kind)drawWalker(kind,h,walking,phase);
@@ -772,13 +771,7 @@ function drawOutskirtsSite(site,p){
     ellipse(p.x,p.y,site.height*.26*zoom,site.height*.085*zoom,'#18291e49');
     img(site.art,p,site.height*zoom);
 }
-function draw(){ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(W/2,H/2,30,W/2,H/2,Math.max(W,H)*.7);bg.addColorStop(0,'#687f42');bg.addColorStop(1,'#263b25');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);drawOutskirtsGround();for(let x=0;x<N;x++)for(let y=0;y<N;y++){let p=project(x,y);if(p.x< -70*zoom||p.x>W+70*zoom||p.y< -35*zoom||p.y>H+35*zoom)continue;ground(x,y,p)}for(const b of S.buildings){
-    const plot=bounds(b);
-    outlinePlot(b,'#57442848',buildingSelected===b?'#f1db93':'#cfaf6a');
-    for(let x=plot.x;x<plot.x+plot.n;x++)for(let y=plot.y;y<plot.y+plot.n;y++){
-        outlinePlot({type:'tower',x,y},'transparent','#e0c18b40');
-    }
-}if(editingBase&&moveAnchor&&preview){
+function draw(){ctx.clearRect(0,0,W,H);drawTerrain();if(buildingSelected&&S.buildings.includes(buildingSelected))outlinePlot(buildingSelected,'#57442848','#f1db93');if(editingBase&&moveAnchor&&preview){
     const plots=moveDestinations(preview);
     const ok=!S.enemies.length&&plots.every(b=>clearPlot(b,movingPlots));
     for(const plot of plots)outlinePlot(plot,ok?'#a5ef7466':'#eb605566',ok?'#c9ff9a':'#ff8a78');
@@ -1763,6 +1756,62 @@ function renderDungeonHud(force){
     const el=$('dungeonHud');
     const act=e=>{const t=e.target.closest('[data-dg]');if(!t)return;if(e.type==='pointerdown'&&e.button!==0)return;if(e.type==='click'&&e.detail!==0)return;leaveDungeon()};
     el.addEventListener('pointerdown',act);el.addEventListener('click',act);
+}
+
+// ---- Terrain cache: grass, outskirts and building plots drawn once, then pasted each frame ----
+const T_MIN=-8,T_MAX=N+7,T_OX=T_MAX-T_MIN+1,T_OY=-2*T_MIN+1;
+let terrain=null;
+function terrainSig(){
+    let ok=1;for(let i=0;i<7;i++){const g=sprites['grass'+i];if(!g||!g.complete||!g.naturalWidth)ok=0}
+    return ok+'|'+S.buildings.map(b=>b.type[0]+b.x+','+b.y).join(';');
+}
+const T_SPAN=2*(T_MAX-T_MIN)+2,T_CHUNKS=4;
+function terrainChunk(i,j){
+    const CS=terrain.CS,CW=Math.ceil(T_SPAN*32*CS/T_CHUNKS),CH=Math.ceil((T_SPAN*16*CS+8*CS)/T_CHUNKS);
+    const c=document.createElement('canvas');c.width=CW+2;c.height=CH+2;
+    const g=c.getContext('2d');g.translate(-i*CW,-j*CH);
+    const P=(x,y)=>({x:(x-y+T_OX)*32*CS,y:(x+y+T_OY)*16*CS});
+    const x0=i*CW-40*CS,x1=(i+1)*CW+40*CS,y0=j*CH-24*CS,y1=(j+1)*CH+24*CS;
+    const diamond=(x,y)=>{const a=P(x-.5,y-.5),b=P(x+.5,y-.5),d=P(x+.5,y+.5),e=P(x-.5,y+.5);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(d.x,d.y);g.lineTo(e.x,e.y);g.closePath()};
+    const tile=(x,y,p)=>{
+        const r=rand(x,y),im=sprites['grass'+(r<.68?0:1+Math.floor(rand(y+10,x)*6))];
+        diamond(x,y);g.fillStyle='#78943d';g.fill();
+        if(im&&im.complete&&im.naturalWidth){g.save();diamond(x,y);g.clip();g.drawImage(im,p.x-32*CS,p.y-16*CS,64*CS,37*CS);g.restore()}
+    };
+    for(let x=T_MIN;x<=T_MAX;x++)for(let y=T_MIN;y<=T_MAX;y++){
+        const p=P(x,y);if(p.x<x0||p.x>x1||p.y<y0||p.y>y1)continue;
+        const dx=Math.max(0,-x,x-N+1),dy=Math.max(0,-y,y-N+1);
+        if(!dx&&!dy){tile(x,y,p);continue}
+        if(Math.hypot(dx,dy)>7.7+rand(x,y)*.65)continue;
+        tile(x,y,p);
+        const path=(dx>0&&!dy&&Math.abs(y-15)<=1)||(dy>0&&!dx&&Math.abs(x-15)<=1);
+        diamond(x,y);g.fillStyle=path?'#ae956779':'#193d2940';g.fill();
+    }
+    g.lineWidth=1;
+    const out=(x0,y0,n,fill,stroke)=>{const a=P(x0-.5,y0-.5),bb=P(x0+n-.5,y0-.5),d=P(x0+n-.5,y0+n-.5),e=P(x0-.5,y0+n-.5);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(bb.x,bb.y);g.lineTo(d.x,d.y);g.lineTo(e.x,e.y);g.closePath();if(fill){g.fillStyle=fill;g.fill()}g.strokeStyle=stroke;g.stroke()};
+    for(const b of S.buildings){
+        const q=bounds(b),cp=P(q.x+q.n/2-.5,q.y+q.n/2-.5);
+        if(cp.x<x0-q.n*32*CS||cp.x>x1+q.n*32*CS||cp.y<y0-q.n*16*CS||cp.y>y1+q.n*16*CS)continue;
+        out(q.x,q.y,q.n,'#57442848','#cfaf6a');
+        for(let x=q.x;x<q.x+q.n;x++)for(let y=q.y;y<q.y+q.n;y++)out(x,y,1,null,'#e0c18b40');
+    }
+    return {c,CW,CH};
+}
+let terrainSettle=0;
+function drawTerrain(){
+    const want=Math.min(2.6,Math.max(.8,zoom*dpr)),sig=terrainSig();
+    terrainSettle=zoomGoal!=null?0:terrainSettle+1;
+    if(!terrain||terrain.sig!==sig||(terrainSettle>15&&Math.abs(terrain.CS-want)/want>.12))terrain={CS:want,sig,chunks:new Map()};
+    const CS=terrain.CS,k=zoom/CS,CW=Math.ceil(T_SPAN*32*CS/T_CHUNKS),CH=Math.ceil((T_SPAN*16*CS+8*CS)/T_CHUNKS);
+    const offX=W/2-(T_OX+camera.x-camera.y)*32*zoom,offY=H/2-(T_OY+camera.x+camera.y)*16*zoom;
+    let built=0;
+    for(let i=0;i<T_CHUNKS;i++)for(let j=0;j<T_CHUNKS;j++){
+        const dx=offX+i*CW*k,dy=offY+j*CH*k,dw=(CW+2)*k,dh=(CH+2)*k;
+        if(dx>W||dy>H||dx+dw<0||dy+dh<0)continue;
+        const key=i+','+j;let ch=terrain.chunks.get(key);
+        if(!ch){if(built>=3&&terrain.chunks.size)continue;ch=terrainChunk(i,j);terrain.chunks.set(key,ch);built++}
+        ctx.drawImage(ch.c,Math.floor(dx),Math.floor(dy),Math.ceil(dw)+1,Math.ceil(dh)+1);
+    }
 }
 function formationSlot(p,i,n){
     // square-ish block centred on the click, 0.6 tiles apart
